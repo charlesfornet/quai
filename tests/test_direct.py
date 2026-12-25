@@ -12,10 +12,17 @@ from quai.rattachement import rattacher
 from quai.registre import photo
 from quai.scenarios import ARTICLES, AUJOURDHUI, BESOINS, CO
 
+A = "boite+quai@demo.example"
+
+
+@pytest.fixture(autouse=True)
+def adresse(monkeypatch):
+    monkeypatch.setenv("QUAI_ADRESSE", "boite@demo.example")
+
 
 def courriel(texte, objet="Info livraison", de="Visiteur <visiteur@test.example>", mid="<a@test>", **entetes):
     m = EmailMessage()
-    m["From"], m["To"], m["Subject"], m["Message-ID"], m["Date"] = de, "quai@demo.example", objet, mid, "Mon, 04 Jan 2027 10:00:00 +0100"
+    m["From"], m["To"], m["Subject"], m["Message-ID"], m["Date"] = de, A, objet, mid, "Mon, 04 Jan 2027 10:00:00 +0100"
     for k, v in entetes.items():
         m[k.replace("_", "-")] = v
     m.set_content(texte)
@@ -31,6 +38,7 @@ class FausseBoite:
 
     def uid(self, action, uid, quoi):
         if action == "search":
+            assert f'TO "{A}"' in quoi
             return "OK", [b" ".join(str(i).encode() for i in range(len(self.m)))]
         b = self.m[int(uid)]
         return "OK", [b"1 (RFC822.SIZE %d)" % len(b)] if "SIZE" in quoi else [(b"1", b), b")"]
@@ -85,9 +93,8 @@ def test_jamais_deux_fois():
 
 @pytest.mark.parametrize("m", [
     courriel("Je suis absent", Auto_Submitted="auto-replied"), courriel("Promo", List_Unsubscribe="<x>"), courriel("Alerte", de="no-reply@google.example"),
-    courriel("à moi-même", de="quai@demo.example")])
-def test_robots_ignores(m, monkeypatch):
-    monkeypatch.setenv("QUAI_ADRESSE", "quai@demo.example")
+    courriel("à moi-même", de="boite@demo.example")])
+def test_robots_ignores(m):
     assert boite.relever(set(), FausseBoite(m)) == []
 
 
@@ -213,3 +220,15 @@ def test_facture_connue_retrouve_la_commande():
     d = {"de": "", "objet": "Votre règlement", "texte": "Merci de régler la facture AK-204."}
     assert rattacher(d, CO, ARTICLES)["po"] is None
     assert rattacher(d, CO, ARTICLES, None, {"AK-204": "PO-120"})["po"] == "PO-120"
+
+
+@pytest.mark.parametrize("vers", ["boite@demo.example", "autre+quai@demo.example", "boite+quaix@demo.example"])
+def test_le_reste_de_la_boite_est_ignore(vers):
+    """Même si le serveur renvoyait un message privé par erreur, il est jeté."""
+    m = courriel("Ton code de connexion est 123456. Vos 2 batteries seront livrées le 15 mars.")
+    m.replace_header("To", vers)
+    assert boite.relever(set(), FausseBoite(m)) == []
+
+
+def test_alias():
+    assert boite.alias("Nom@gmail.com") == boite.alias("nom+quai@gmail.com") == "nom+quai@gmail.com"

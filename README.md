@@ -21,7 +21,7 @@ Dans Settings, Secrets and variables, Actions :
 
 | Secret | Rôle |
 |---|---|
-| `QUAI_ADRESSE` | adresse Gmail réservée à la démo |
+| `QUAI_ADRESSE` | une adresse Gmail. Quai n'y lit que les messages envoyés à `nom+quai@gmail.com` |
 | `QUAI_MOT_DE_PASSE` | mot de passe d'application de cette adresse |
 | `ANTHROPIC_API_KEY` | lecture par l'IA |
 

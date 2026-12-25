@@ -1,6 +1,9 @@
 """La boîte mail : relève les nouveaux messages par IMAP, et envoie une relance validée par SMTP.
 
 Variables : QUAI_ADRESSE, QUAI_MOT_DE_PASSE (mot de passe d'application). Sans elles, on lit le dossier « entrants/ ».
+
+Quai ne lit que les messages écrits à l'adresse suivie de « +quai » (nom+quai@gmail.com). Tout le reste de la boîte
+est ignoré : ces messages ne sont même pas téléchargés. On peut donc le brancher sur une boîte qui sert à autre chose.
 """
 from __future__ import annotations
 
@@ -13,7 +16,7 @@ import subprocess
 from datetime import date, timedelta
 from email import message_from_bytes, policy
 from email.message import EmailMessage
-from email.utils import parseaddr, parsedate_to_datetime
+from email.utils import getaddresses, parseaddr, parsedate_to_datetime
 
 from quai.corpus import RACINE
 
@@ -24,6 +27,20 @@ ENTRANTS = RACINE / "entrants"
 
 def adresse():
     return os.environ.get("QUAI_ADRESSE") or None
+
+
+def alias(a=None):
+    """nom@gmail.com devient nom+quai@gmail.com : la seule adresse que Quai écoute et montre."""
+    a = a or adresse()
+    if not a:
+        return None
+    nom, dom = a.strip().lower().rsplit("@", 1)
+    return f"{nom.split('+')[0]}+quai@{dom}"
+
+
+def pour_quai(m, cible) -> bool:
+    champs = [str(v) for c in ("To", "Cc", "Delivered-To", "X-Original-To") for v in m.get_all(c, [])]
+    return cible in {a.lower() for _, a in getaddresses(champs)}
 
 
 def _pdf(octets: bytes) -> str:
@@ -51,7 +68,7 @@ def convertir(octets: bytes, moi: str | None = None) -> dict | None:
     """Un message brut devient un document, ou None s'il faut l'ignorer (nous-mêmes, robots, listes)."""
     m = message_from_bytes(octets, policy=policy.default)
     nom, de = parseaddr(str(m.get("From", "")))
-    if moi and de.lower() == moi.lower():
+    if moi and (de.lower() in (moi.lower(), alias(moi)) or not pour_quai(m, alias(moi))):
         return None
     if str(m.get("Auto-Submitted", "no")).lower() != "no" or m.get("List-Unsubscribe") or str(m.get("Precedence", "")).lower() in ("bulk", "list", "junk"):
         return None
@@ -86,6 +103,8 @@ def convertir(octets: bytes, moi: str | None = None) -> dict | None:
 def relever(vus: set[str], connexion=None) -> list[dict]:
     """Les messages des 7 derniers jours qu'on n'a pas encore lus. La boîte reste la source : si la mémoire est perdue, on la relit."""
     moi, passe = adresse(), os.environ.get("QUAI_MOT_DE_PASSE")
+    if connexion is not None and not moi:
+        raise RuntimeError("QUAI_ADRESSE manquante : sans elle, impossible de savoir quels messages sont pour Quai")
     bruts = []
     if connexion is None and not (moi and passe):
         bruts = [p.read_bytes() for p in sorted(ENTRANTS.glob("*.eml"))] if ENTRANTS.exists() else []
@@ -97,7 +116,7 @@ def relever(vus: set[str], connexion=None) -> list[dict]:
             c.select("INBOX", readonly=True)
             depuis = date.today() - timedelta(days=JOURS)
             mois = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[depuis.month - 1]
-            _, r = c.uid("search", None, f"(SINCE {depuis.day:02d}-{mois}-{depuis.year})")
+            _, r = c.uid("search", None, f'(SINCE {depuis.day:02d}-{mois}-{depuis.year} TO "{alias(moi)}")')
             for uid in r[0].split()[-200:]:
                 _, taille = c.uid("fetch", uid, "(RFC822.SIZE)")
                 n = re.search(rb"RFC822\.SIZE (\d+)", b" ".join(x if isinstance(x, bytes) else x[0] for x in taille if x))
