@@ -91,7 +91,8 @@ def passe(etat, nouveaux, choix=None, cle_api=None):
             continue
         faits, lecteur = lire(d, r["po"], etats, cle_api)
         etat["recus"].append(d | {"po": r["po"], "faits": faits, "lecteur": lecteur})
-    etat["compteur"] = {jour: n}
+    if n:
+        etat["compteur"] = {jour: n}
     etat["vus"] = etat["vus"][-1000:]
     return etat
 
@@ -112,6 +113,7 @@ def main():
         base, _ = docs_reference()
         p = photo(CO, base + docs_recus(etat), BESOINS, ARTICLES, AUJOURDHUI)
         if boite.adresse():
+            t.preparer()
             traiter_relances(t, etat, p["relances"], CO, boite.envoyer)
     ETAT.parent.mkdir(exist_ok=True)
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=1), "utf-8")

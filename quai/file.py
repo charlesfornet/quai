@@ -35,6 +35,14 @@ class Tickets:
     def creer(self, titre, corps, etiquettes):
         return self._api("POST", "issues", json={"title": titre, "body": corps, "labels": etiquettes})["number"]
 
+    def preparer(self):
+        """L'étiquette « envoyer » doit exister pour qu'on puisse la poser."""
+        try:
+            self._api("POST", "labels", json={"name": "envoyer", "color": "19704a", "description": "Relu et validé : Quai peut envoyer"})
+        except requests.HTTPError as e:
+            if e.response.status_code != 422:  # 422 : elle existe déjà
+                raise
+
     def modifier(self, n, corps):
         self._api("PATCH", f"issues/{n}", json={"body": corps})
 
