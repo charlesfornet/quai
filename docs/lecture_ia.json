@@ -1,6 +1,39 @@
 {
  "modele": "claude-haiku-5-5",
  "faits": {
+  "PO-116-01": [
+   {
+    "type": "commande",
+    "ref": "MOT-90",
+    "qte": 10,
+    "date": "2027-02-15",
+    "montant": 1350.0,
+    "note": null,
+    "extrait": "MOT-90 Moteur 90 W 10 135,00 €"
+   }
+  ],
+  "PO-116-02": [
+   {
+    "type": "date_prevue",
+    "ref": "MOT-90",
+    "qte": 10,
+    "date": "2027-03-22",
+    "montant": null,
+    "note": null,
+    "extrait": "Delivery to your workshop on March 22."
+   }
+  ],
+  "PO-116-03": [
+   {
+    "type": "date_prevue",
+    "ref": "MOT-90",
+    "qte": 10,
+    "date": "2027-04-02",
+    "montant": null,
+    "note": "Retard : arrivée environ le 2 avril, départ d'usine le 20 mars",
+    "extrait": "Please expect them at your workshop around April 2."
+   }
+  ],
   "PO-101-01": [
    {
     "type": "commande",
@@ -9,7 +42,7 @@
     "date": "2027-02-16",
     "montant": 5340.0,
     "note": "PO-101",
-    "extrait": "BAT-48 Batterie lithium 48 V 6 890,00 € Total HT : 5 340,00 €"
+    "extrait": "Bon de commande PO-101"
    }
   ],
   "PO-101-02": [
@@ -26,8 +59,8 @@
   "PO-101-03": [
    {
     "type": "date_prevue",
-    "ref": "BAT-48",
-    "qte": 6,
+    "ref": null,
+    "qte": null,
     "date": "2027-03-12",
     "montant": null,
     "note": null,
@@ -42,7 +75,7 @@
     "date": "2027-03-05",
     "montant": null,
     "note": null,
-    "extrait": "Quantité livrée : 4 sur 6"
+    "extrait": "Quantité livrée : 4 sur 6 Reçu en bon état. Signature : M. Kermorvan"
    }
   ],
   "PO-101-05": [
@@ -52,11 +85,21 @@
     "qte": 4,
     "date": "2027-03-05",
     "montant": null,
-    "note": "PO-101, 2 manquantes",
+    "note": "PO-101",
     "extrait": "4 batteries reçues ce matin pour la PO-101"
    }
   ],
-  "PO-101-06": [],
+  "PO-101-06": [
+   {
+    "type": "date_prevue",
+    "ref": "BAT-48",
+    "qte": 2,
+    "date": "2027-03-19",
+    "montant": null,
+    "note": "Report suite à un souci de cellules chez le fabricant",
+    "extrait": "Les deux dernières ne partiront pas le 12 comme prévu, comptez plutôt le 19."
+   }
+  ],
   "PO-102-01": [
    {
     "type": "commande",
@@ -65,7 +108,7 @@
     "date": "2027-02-16",
     "montant": 552.0,
     "note": "PO-102",
-    "extrait": "CNX-8M Connecteur étanche 8 broches 12 46,00 €"
+    "extrait": "Bon de commande PO-102"
    }
   ],
   "PO-102-02": [
@@ -76,7 +119,7 @@
     "date": null,
     "montant": null,
     "note": "CNX-8M-B",
-    "extrait": "La référence CNX-8M n'est plus fabriquée."
+    "extrait": "La référence CNX-8M n'est plus fabriquée. Nous vous proposons la CNX-8M-B"
    },
    {
     "type": "blocage",
@@ -84,19 +127,29 @@
     "qte": null,
     "date": null,
     "montant": null,
-    "note": "attente de notre accord sur la référence de remplacement",
+    "note": "référence arrêtée, attente de notre accord",
     "extrait": "Sans retour de votre part nous restons en attente."
    }
   ],
-  "PO-102-03": [],
+  "PO-102-03": [
+   {
+    "type": "remplacement",
+    "ref": "CNX-8M",
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "CNX-8M-B",
+    "extrait": "la CNX-8M-B convient, tu peux valider"
+   }
+  ],
   "PO-102-04": [
    {
     "type": "date_prevue",
-    "ref": null,
+    "ref": "CNX-8M",
     "qte": 12,
     "date": "2027-02-26",
     "montant": null,
-    "note": null,
+    "note": "Référence fournisseur CNX-8M-B ; départ prévu le 2027-02-23",
     "extrait": "vous les aurez le 26 février"
    }
   ],
@@ -108,7 +161,7 @@
     "date": "2027-02-26",
     "montant": null,
     "note": null,
-    "extrait": "Quantité livrée : 12"
+    "extrait": "Quantité livrée : 12 Reçu en bon état. Signature : M. Kermorvan"
    }
   ],
   "PO-102-06": [
@@ -122,94 +175,6 @@
     "extrait": "Total HT : 552,00 €"
    }
   ],
-  "PO-103-01": [
-   {
-    "type": "commande",
-    "ref": "ORG-70",
-    "qte": 100,
-    "date": "2027-02-17",
-    "montant": 180.0,
-    "note": "PO-103",
-    "extrait": "ORG-70 Joint torique 70 mm 100 1,80 €"
-   }
-  ],
-  "PO-103-02": [
-   {
-    "type": "date_prevue",
-    "ref": "ORG-70",
-    "qte": 100,
-    "date": "2027-02-25",
-    "montant": null,
-    "note": null,
-    "extrait": "delivery expected on 25 February"
-   }
-  ],
-  "PO-103-03": [
-   {
-    "type": "reception",
-    "ref": "ORG-70",
-    "qte": 100,
-    "date": "2027-02-25",
-    "montant": null,
-    "note": "Colis NS4471, réf. client PO-103, signé KERMORVAN",
-    "extrait": "Livré le 25/02/2027 à 10 h 12, signé KERMORVAN. 1 colis sur 1. Contenu : ORG-70 x 100"
-   }
-  ],
-  "PO-103-04": [
-   {
-    "type": "facture",
-    "ref": "ORG-70",
-    "qte": 100,
-    "date": "2027-02-26",
-    "montant": 180.0,
-    "note": "NS-3302",
-    "extrait": "Total HT : 180,00 €"
-   }
-  ],
-  "PO-104-01": [
-   {
-    "type": "commande",
-    "ref": "ANT-IR",
-    "qte": 2,
-    "date": "2027-02-18",
-    "montant": 1280.0,
-    "note": null,
-    "extrait": "ANT-IR Antenne satellite 2 640,00 € Total HT : 1 280,00 €"
-   }
-  ],
-  "PO-104-02": [
-   {
-    "type": "date_prevue",
-    "ref": "ANT-IR",
-    "qte": 2,
-    "date": "2027-03-08",
-    "montant": null,
-    "note": null,
-    "extrait": "Estimated arrival March 8."
-   }
-  ],
-  "PO-104-03": [
-   {
-    "type": "date_prevue",
-    "ref": null,
-    "qte": null,
-    "date": "2027-03-08",
-    "montant": null,
-    "note": null,
-    "extrait": "Livraison estimée : 08/03/2027"
-   }
-  ],
-  "PO-104-04": [
-   {
-    "type": "blocage",
-    "ref": null,
-    "qte": null,
-    "date": null,
-    "montant": null,
-    "note": "Colis retenu en douane, facture pro forma manquante",
-    "extrait": "Livraison suspendue jusqu'à réception du document."
-   }
-  ],
   "PO-105-01": [
    {
     "type": "commande",
@@ -217,8 +182,8 @@
     "qte": 4,
     "date": "2027-02-16",
     "montant": 4600.0,
-    "note": "Bon de commande PO-105",
-    "extrait": "HYD-2 Hydrophone 4 1 150,00 €"
+    "note": "PO-105",
+    "extrait": "Bon de commande PO-105"
    }
   ],
   "PO-105-02": [
@@ -239,40 +204,22 @@
     "qte": 4,
     "date": "2027-03-03",
     "montant": null,
-    "note": "PO-105",
-    "extrait": "Quantité livrée : 4"
+    "note": "Commande PO-105",
+    "extrait": "Reçu en bon état. Signature : M. Kermorvan"
    }
   ],
   "PO-105-04": [
    {
-    "type": "reception",
-    "ref": "HYD-2",
-    "qte": 4,
-    "date": null,
-    "montant": null,
-    "note": null,
-    "extrait": "sur les 4 hydrophones, un est mort"
-   },
-   {
     "type": "defaut",
     "ref": "HYD-2",
     "qte": 1,
     "date": null,
     "montant": null,
-    "note": "Hydrophone mort, a pris l'eau au test en bassin",
-    "extrait": "un est mort. Il a pris l'eau au test en bassin."
+    "note": "A pris l'eau au test en bassin",
+    "extrait": "un est mort. Il a pris l'eau au test en bassin"
    }
   ],
   "PO-105-05": [
-   {
-    "type": "defaut",
-    "ref": "HYD-2",
-    "qte": 1,
-    "date": null,
-    "montant": null,
-    "note": "sous garantie",
-    "extrait": "Bien reçu pour l'hydrophone défectueux, il est sous garantie."
-   },
    {
     "type": "remplacement",
     "ref": "HYD-2",
@@ -300,7 +247,258 @@
     "date": "2027-03-05",
     "montant": 4600.0,
     "note": "HS-1190",
-    "extrait": "HYD-2   Hydrophone      4"
+    "extrait": "Facture n° HS-1190 Date : 05/03/2027"
+   }
+  ],
+  "PO-103-01": [
+   {
+    "type": "commande",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-17",
+    "montant": 180.0,
+    "note": "PO-103 chez Nordic Seals AB",
+    "extrait": "ORG-70 Joint torique 70 mm 100 1,80 €"
+   }
+  ],
+  "PO-103-02": [
+   {
+    "type": "date_prevue",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-25",
+    "montant": null,
+    "note": null,
+    "extrait": "100 pcs ORG-70 will ship this week, delivery expected on 25 February."
+   }
+  ],
+  "PO-103-03": [
+   {
+    "type": "reception",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-25",
+    "montant": null,
+    "note": "Colis NS4471, signé KERMORVAN",
+    "extrait": "Livré le 25/02/2027 à 10 h 12, signé KERMORVAN."
+   }
+  ],
+  "PO-103-04": [
+   {
+    "type": "facture",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-26",
+    "montant": 180.0,
+    "note": "NS-3302",
+    "extrait": "Facture n° NS-3302"
+   }
+  ],
+  "PO-115-01": [
+   {
+    "type": "commande",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-02-17",
+    "montant": 7200.0,
+    "note": null,
+    "extrait": "COQ-A    Coque composite       10   720,00 €"
+   }
+  ],
+  "PO-115-02": [
+   {
+    "type": "date_prevue",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-03-24",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison le 24 mars."
+   }
+  ],
+  "PO-115-03": [
+   {
+    "type": "facture",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-03-08",
+    "montant": 7776.0,
+    "note": "TC-0319",
+    "extrait": "Total HT : 7 776,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-03-24",
+    "montant": null,
+    "note": null,
+    "extrait": "Date de livraison : 24/03/2027"
+   }
+  ],
+  "PO-118-01": [
+   {
+    "type": "commande",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-02-17",
+    "montant": 580.0,
+    "note": "PO-118",
+    "extrait": "HEL-3 Hélice 3 pales 10 58,00 € Total HT : 580,00 €"
+   }
+  ],
+  "PO-118-02": [
+   {
+    "type": "date_prevue",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-03-18",
+    "montant": null,
+    "note": null,
+    "extrait": "c'est noté pour les 10 hélices HEL-3, livraison le 18 mars"
+   }
+  ],
+  "PO-118-03": [
+   {
+    "type": "annulation",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-02-26",
+    "montant": null,
+    "note": "PO-118",
+    "extrait": "nous ne pourrons pas honorer votre commande"
+   }
+  ],
+  "PO-118-04": [
+   {
+    "type": "annulation",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-02-26",
+    "montant": null,
+    "note": "PO-118 chez Hélices Martin",
+    "extrait": "Hélices Martin nous lâche sur la PO-118"
+   }
+  ],
+  "PO-104-01": [
+   {
+    "type": "commande",
+    "ref": "ANT-IR",
+    "qte": 2,
+    "date": "2027-02-18",
+    "montant": 1280.0,
+    "note": "PO-104",
+    "extrait": "Bon de commande PO-104"
+   }
+  ],
+  "PO-104-02": [
+   {
+    "type": "date_prevue",
+    "ref": "ANT-IR",
+    "qte": 2,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": null,
+    "extrait": "Order confirmed, 2 x ANT-IR. Estimated arrival March 8."
+   }
+  ],
+  "PO-104-03": [
+   {
+    "type": "date_prevue",
+    "ref": "ANT-IR",
+    "qte": 2,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison estimée : 08/03/2027"
+   }
+  ],
+  "PO-104-04": [
+   {
+    "type": "blocage",
+    "ref": "ANT-IR",
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "Colis retenu en douane, facture pro forma manquante",
+    "extrait": "Livraison suspendue jusqu'à réception du document."
+   }
+  ],
+  "PO-124-01": [
+   {
+    "type": "commande",
+    "ref": "OMB-50",
+    "qte": 1,
+    "date": "2027-02-18",
+    "montant": 1980.0,
+    "note": "PO-124",
+    "extrait": "Bon de commande PO-124"
+   }
+  ],
+  "PO-124-02": [
+   {
+    "type": "date_prevue",
+    "ref": "OMB-50",
+    "qte": 1,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Nous visons une livraison le 10 mars."
+   }
+  ],
+  "PO-124-03": [
+   {
+    "type": "date_prevue",
+    "ref": "OMB-50",
+    "qte": null,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison estimée : 10/03/2027"
+   }
+  ],
+  "PO-124-04": [
+   {
+    "type": "date_prevue",
+    "ref": "OMB-50",
+    "qte": 1,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": "Incident de tri, colis CO5518 (PO-124)",
+    "extrait": "Nouvelle livraison estimée : 12/03/2027"
+   }
+  ],
+  "PO-108-01": [
+   {
+    "type": "commande",
+    "ref": "LOC-BAT",
+    "qte": 1,
+    "date": "2027-02-19",
+    "montant": 2400.0,
+    "note": "PO-108",
+    "extrait": "Bon de commande PO-108"
+   }
+  ],
+  "PO-108-02": [
+   {
+    "type": "date_prevue",
+    "ref": "LOC-BAT",
+    "qte": 1,
+    "date": "2027-03-18",
+    "montant": null,
+    "note": "Réservation à la journée, avec skipper",
+    "extrait": "Le bateau est réservé pour vous le 18 mars à la journée"
+   }
+  ],
+  "PO-108-03": [
+   {
+    "type": "date_prevue",
+    "ref": "LOC-BAT",
+    "qte": null,
+    "date": "2027-03-19",
+    "montant": null,
+    "note": "Rendez-vous à 7 h au ponton B, réservation confirmée",
+    "extrait": "nous vous attendons le vendredi 19 mars à 7 h au ponton B"
    }
   ],
   "PO-106-01": [
@@ -310,8 +508,8 @@
     "qte": 2,
     "date": "2027-02-22",
     "montant": 620.0,
-    "note": "Fournisseur : Balisea",
-    "extrait": "BAL-1   Balise de repérage     2   310,00 €"
+    "note": "PO-106",
+    "extrait": "BAL-1 Balise de repérage 2 310,00 €"
    }
   ],
   "PO-106-02": [
@@ -319,10 +517,10 @@
     "type": "commande",
     "ref": "BAL-1",
     "qte": 2,
-    "date": null,
+    "date": "2027-02-22",
     "montant": null,
     "note": "PO-106",
-    "extrait": "notre commande de 2 balises BAL-1"
+    "extrait": "Vous trouverez ci-joint notre commande de 2 balises BAL-1"
    }
   ],
   "PO-106-03": [],
@@ -333,8 +531,8 @@
     "qte": 5,
     "date": "2027-02-22",
     "montant": 390.0,
-    "note": null,
-    "extrait": "GIL-50 Gilet de flottaison 5 78,00 €"
+    "note": "PO-107 chez Sécurimer",
+    "extrait": "Bon de commande PO-107 Date : 22/02/2027 Fournisseur : Sécurimer"
    }
   ],
   "PO-107-02": [
@@ -355,12 +553,22 @@
     "qte": 5,
     "date": "2027-03-02",
     "montant": null,
-    "note": null,
+    "note": "Colis SM2204, réf. client PO-107, déposé à l'accueil",
     "extrait": "Livré le 02/03/2027 à 16 h 40, déposé à l'accueil. Contenu : GIL-50 x 5"
    }
   ],
   "PO-107-04": [],
-  "PO-107-05": [],
+  "PO-107-05": [
+   {
+    "type": "reception",
+    "ref": "GIL-50",
+    "qte": 5,
+    "date": null,
+    "montant": null,
+    "note": "Trouvés au local vélo, présents à la date du message",
+    "extrait": "Trouvés, ils étaient au local vélo. Les 5 y sont."
+   }
+  ],
   "PO-107-06": [
    {
     "type": "facture",
@@ -372,37 +580,178 @@
     "extrait": "Total HT : 390,00 €"
    }
   ],
-  "PO-108-01": [
+  "PO-117-01": [
    {
     "type": "commande",
-    "ref": "LOC-BAT",
-    "qte": 1,
-    "date": "2027-02-19",
-    "montant": 2400.0,
-    "note": null,
-    "extrait": "LOC-BAT Location du bateau d'essai 1 2 400,00 €"
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": "2027-02-22",
+    "montant": 840.0,
+    "note": "PO-117",
+    "extrait": "Bon de commande PO-117 Date : 22/02/2027 Fournisseur : MicroCarte"
    }
   ],
-  "PO-108-02": [
+  "PO-117-02": [
    {
     "type": "date_prevue",
-    "ref": "LOC-BAT",
-    "qte": null,
-    "date": "2027-03-18",
-    "montant": null,
-    "note": "Réservation à la journée, avec skipper",
-    "extrait": "Le bateau est réservé pour vous le 18 mars"
-   }
-  ],
-  "PO-108-03": [
-   {
-    "type": "date_prevue",
-    "ref": null,
-    "qte": null,
+    "ref": "PCB-NAV",
+    "qte": 10,
     "date": "2027-03-19",
     "montant": null,
-    "note": "ponton B, 7 h",
-    "extrait": "nous vous attendons le vendredi 19 mars à 7 h au ponton B"
+    "note": null,
+    "extrait": "livraison le 19 mars"
+   }
+  ],
+  "PO-117-03": [
+   {
+    "type": "facture",
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": "2027-03-01",
+    "montant": 840.0,
+    "note": "MC-6610",
+    "extrait": "Facture n° MC-6610 Date : 01/03/2027 Votre commande : PO-117"
+   }
+  ],
+  "PO-117-04": [
+   {
+    "type": "facture",
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": "2027-03-08",
+    "montant": 840.0,
+    "note": "MC-6684",
+    "extrait": "Facture n° MC-6684 Date : 08/03/2027 Votre commande : PO-117"
+   }
+  ],
+  "PO-121-01": [
+   {
+    "type": "commande",
+    "ref": "RES-5",
+    "qte": 5,
+    "date": "2027-02-22",
+    "montant": 560.0,
+    "note": "PO-121",
+    "extrait": "Bon de commande PO-121 Date : 22/02/2027 Fournisseur : Résines du Ponant"
+   }
+  ],
+  "PO-121-02": [
+   {
+    "type": "reception",
+    "ref": "RES-5",
+    "qte": 3,
+    "date": "2027-03-01",
+    "montant": null,
+    "note": "Reçu en bon état, signé M. Kermorvan",
+    "extrait": "Quantité livrée : 3 sur 5"
+   }
+  ],
+  "PO-121-03": [
+   {
+    "type": "date_prevue",
+    "ref": "RES-5",
+    "qte": 2,
+    "date": "2027-03-26",
+    "montant": null,
+    "note": null,
+    "extrait": "Le solde arrivera semaine 12."
+   }
+  ],
+  "PO-121-04": [
+   {
+    "type": "facture",
+    "ref": "RES-5",
+    "qte": 3,
+    "date": "2027-03-02",
+    "montant": 336.0,
+    "note": "RP-450",
+    "extrait": "Total HT : 336,00 €"
+   }
+  ],
+  "PO-122-01": [
+   {
+    "type": "commande",
+    "ref": "OUT-22",
+    "qte": 1,
+    "date": "2027-02-22",
+    "montant": 340.0,
+    "note": "PO-122",
+    "extrait": "OUT-22    Coffret d'outillage    1   340,00 €"
+   }
+  ],
+  "PO-122-02": [
+   {
+    "type": "reception",
+    "ref": "OUT-22",
+    "qte": 1,
+    "date": "2027-02-25",
+    "montant": null,
+    "note": "Colis OP0093 (réf. client PO-122)",
+    "extrait": "Livré le 25/02/2027 à 9 h 30. Contenu : OUT-22 x 1"
+   }
+  ],
+  "PO-122-03": [
+   {
+    "type": "facture",
+    "ref": "OUT-22",
+    "qte": 1,
+    "date": "2027-02-25",
+    "montant": 340.0,
+    "note": "OP-7001",
+    "extrait": "Facture n° OP-7001 Date : 25/02/2027"
+   }
+  ],
+  "PO-120-01": [
+   {
+    "type": "commande",
+    "ref": "SUP-7",
+    "qte": 10,
+    "date": "2027-02-23",
+    "montant": 960.0,
+    "note": "PO-120",
+    "extrait": "Bon de commande PO-120"
+   }
+  ],
+  "PO-120-02": [
+   {
+    "type": "date_prevue",
+    "ref": "SUP-7",
+    "qte": 10,
+    "date": "2027-03-22",
+    "montant": null,
+    "note": null,
+    "extrait": "Les 10 supports SUP-7 seront prêts et livrés le 22 mars."
+   }
+  ],
+  "PO-120-03": [
+   {
+    "type": "facture",
+    "ref": "SUP-7",
+    "qte": 10,
+    "date": "2027-03-04",
+    "montant": 960.0,
+    "note": "AK-204",
+    "extrait": "Facture n° AK-204 Date : 04/03/2027 Votre commande : PO-120"
+   }
+  ],
+  "PO-120-04": [
+   {
+    "type": "changement_rib",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": "compta@ateliers-kerdraon-paiement.example",
+    "extrait": "Suite à un changement de banque, merci de régler la facture"
+   },
+   {
+    "type": "facture",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": "AK-204",
+    "extrait": "régler la facture AK-204 sur notre nouveau compte"
    }
   ],
   "PO-109-01": [
@@ -413,7 +762,7 @@
     "date": "2027-02-24",
     "montant": 116.0,
     "note": "PO-109",
-    "extrait": "SAN-4 Sangle d'arrimage 4 m 8 14,50 €"
+    "extrait": "Bon de commande PO-109"
    }
   ],
   "PO-109-02": [
@@ -423,8 +772,8 @@
     "qte": 8,
     "date": "2027-02-26",
     "montant": null,
-    "note": "Reçu en bon état, signé M. Kermorvan",
-    "extrait": "Quantité livrée : 8"
+    "note": "Bon de livraison PO-109, signé M. Kermorvan",
+    "extrait": "Quantité livrée : 8 Reçu en bon état"
    }
   ],
   "PO-109-03": [
@@ -446,7 +795,7 @@
     "date": "2027-02-24",
     "montant": 4170.0,
     "note": "PO-110",
-    "extrait": "PC-14   Ordinateur portable   3    1 390,00 €"
+    "extrait": "PC-14 Ordinateur portable 3 1 390,00 € Total HT : 4 170,00 €"
    }
   ],
   "PO-110-02": [
@@ -468,7 +817,7 @@
     "date": "2027-03-01",
     "montant": 4170.0,
     "note": "BT-90412",
-    "extrait": "Facture n° BT-90412"
+    "extrait": "Total HT : 4 170,00 €"
    },
    {
     "type": "date_prevue",
@@ -497,7 +846,7 @@
     "date": "2027-03-17",
     "montant": null,
     "note": null,
-    "extrait": "le troisième suivra le 17"
+    "extrait": "le troisième suivra le 17."
    }
   ],
   "PO-111-01": [
@@ -529,7 +878,7 @@
     "qte": 3,
     "date": "2027-03-03",
     "montant": null,
-    "note": "Colis BT7781",
+    "note": "Colis BT7781, réf. client PO-111, signé LEA M.",
     "extrait": "Livré le 03/03/2027 à 11 h 05, signé LEA M."
    }
   ],
@@ -541,7 +890,7 @@
     "date": "2027-03-03",
     "montant": 747.0,
     "note": "BT-90433",
-    "extrait": "Total HT : 747,00 €"
+    "extrait": "Facture n° BT-90433 Date : 03/03/2027"
    }
   ],
   "PO-112-01": [
@@ -562,8 +911,8 @@
     "qte": 3,
     "date": "2027-03-12",
     "montant": null,
-    "note": "Livraison entre 8 h et 12 h ; le livreur ne monte pas les étages",
-    "extrait": "vos 3 bureaux arrivent vendredi 12 mars"
+    "note": "entre 8 h et 12 h",
+    "extrait": "vos 3 bureaux arrivent vendredi 12 mars entre 8 h et 12 h"
    }
   ],
   "PO-112-03": [
@@ -579,31 +928,34 @@
    {
     "type": "date_prevue",
     "ref": "BUR-140",
-    "qte": null,
+    "qte": 3,
     "date": "2027-03-12",
     "montant": null,
     "note": null,
     "extrait": "Date de livraison : 12/03/2027"
    }
   ],
-  "PO-113-01": [
+  "PO-123-01": [
    {
     "type": "commande",
-    "ref": "CAS-1",
-    "qte": 3,
-    "date": "2027-03-02",
-    "montant": 267.0,
-    "note": "PO-113",
-    "extrait": "J'ai pris 3 casques CAS-1 en magasin sur ma carte pour les nouveaux (267 €)"
-   },
+    "ref": "CAI-120",
+    "qte": 2,
+    "date": "2027-02-25",
+    "montant": 530.0,
+    "note": "PO-123",
+    "extrait": "Total HT : 530,00 €"
+   }
+  ],
+  "PO-123-02": [],
+  "PO-123-03": [
    {
-    "type": "reception",
-    "ref": "CAS-1",
-    "qte": 3,
-    "date": "2027-03-02",
+    "type": "date_prevue",
+    "ref": "CAI-120",
+    "qte": 2,
+    "date": "2027-03-11",
     "montant": null,
-    "note": null,
-    "extrait": "je les ai avec moi"
+    "note": "PO-123, expédié ce matin",
+    "extrait": "vous les aurez jeudi"
    }
   ],
   "PO-114-01": [
@@ -613,8 +965,8 @@
     "qte": 3,
     "date": "2027-02-26",
     "montant": 36.0,
-    "note": null,
-    "extrait": "Total HT : 36,00 €"
+    "note": "Bon de commande PO-114",
+    "extrait": "BAD-1 Badge d'accès 3 12,00 €"
    }
   ],
   "PO-114-02": [
@@ -624,7 +976,7 @@
     "qte": 3,
     "date": "2027-03-04",
     "montant": null,
-    "note": "courrier suivi",
+    "note": null,
     "extrait": "Vous les recevrez le 4 mars par courrier suivi."
    }
   ],
@@ -635,171 +987,8 @@
     "qte": 3,
     "date": "2027-03-04",
     "montant": null,
-    "note": "Bon de livraison PO-114, signé M. Kermorvan",
+    "note": null,
     "extrait": "Quantité livrée : 3"
-   }
-  ],
-  "PO-115-01": [
-   {
-    "type": "commande",
-    "ref": "COQ-A",
-    "qte": 10,
-    "date": "2027-02-17",
-    "montant": 7200.0,
-    "note": "PO-115",
-    "extrait": "COQ-A Coque composite 10 720,00 €"
-   }
-  ],
-  "PO-115-02": [
-   {
-    "type": "date_prevue",
-    "ref": "COQ-A",
-    "qte": 10,
-    "date": "2027-03-24",
-    "montant": null,
-    "note": null,
-    "extrait": "Livraison le 24 mars."
-   }
-  ],
-  "PO-115-03": [
-   {
-    "type": "facture",
-    "ref": "COQ-A",
-    "qte": 10,
-    "date": "2027-03-08",
-    "montant": 7776.0,
-    "note": "TC-0319",
-    "extrait": "Facture n° TC-0319"
-   },
-   {
-    "type": "date_prevue",
-    "ref": "COQ-A",
-    "qte": 10,
-    "date": "2027-03-24",
-    "montant": null,
-    "note": null,
-    "extrait": "Date de livraison : 24/03/2027"
-   }
-  ],
-  "PO-116-01": [
-   {
-    "type": "commande",
-    "ref": "MOT-90",
-    "qte": 10,
-    "date": "2027-02-15",
-    "montant": 1350.0,
-    "note": null,
-    "extrait": "MOT-90 Moteur 90 W 10 135,00 €"
-   }
-  ],
-  "PO-116-02": [
-   {
-    "type": "date_prevue",
-    "ref": "MOT-90",
-    "qte": 10,
-    "date": "2027-03-22",
-    "montant": null,
-    "note": null,
-    "extrait": "Delivery to your workshop on March 22."
-   }
-  ],
-  "PO-116-03": [
-   {
-    "type": "date_prevue",
-    "ref": "MOT-90",
-    "qte": null,
-    "date": "2027-04-02",
-    "montant": null,
-    "note": "Moteurs attendus à l'atelier vers le 2 avril, après retard lié au backlog",
-    "extrait": "Please expect them at your workshop around April 2."
-   }
-  ],
-  "PO-117-01": [
-   {
-    "type": "commande",
-    "ref": "PCB-NAV",
-    "qte": 10,
-    "date": "2027-02-22",
-    "montant": 840.0,
-    "note": "PO-117",
-    "extrait": "PCB-NAV Carte de navigation 10 84,00 €"
-   }
-  ],
-  "PO-117-02": [
-   {
-    "type": "date_prevue",
-    "ref": "PCB-NAV",
-    "qte": 10,
-    "date": "2027-03-19",
-    "montant": null,
-    "note": null,
-    "extrait": "Vos 10 cartes PCB-NAV sont en production, livraison le 19 mars."
-   }
-  ],
-  "PO-117-03": [
-   {
-    "type": "facture",
-    "ref": "PCB-NAV",
-    "qte": 10,
-    "date": "2027-03-01",
-    "montant": 840.0,
-    "note": "MC-6610",
-    "extrait": "PCB-NAV Carte de navigation 10"
-   }
-  ],
-  "PO-117-04": [
-   {
-    "type": "facture",
-    "ref": "PCB-NAV",
-    "qte": 10,
-    "date": "2027-03-08",
-    "montant": 840.0,
-    "note": "MC-6684",
-    "extrait": "Facture n° MC-6684 Date : 08/03/2027 Votre commande : PO-117"
-   }
-  ],
-  "PO-118-01": [
-   {
-    "type": "commande",
-    "ref": "HEL-3",
-    "qte": 10,
-    "date": "2027-02-17",
-    "montant": 580.0,
-    "note": "Bon de commande PO-118",
-    "extrait": "HEL-3 Hélice 3 pales 10 58,00 € Total HT : 580,00 €"
-   }
-  ],
-  "PO-118-02": [
-   {
-    "type": "date_prevue",
-    "ref": "HEL-3",
-    "qte": 10,
-    "date": "2027-03-18",
-    "montant": null,
-    "note": null,
-    "extrait": "c'est noté pour les 10 hélices HEL-3, livraison le 18 mars"
-   }
-  ],
-  "PO-118-03": [
-   {
-    "type": "annulation",
-    "ref": null,
-    "qte": null,
-    "date": null,
-    "montant": null,
-    "note": "machine en panne, commande PO-118",
-    "extrait": "nous ne pourrons pas honorer votre commande"
-   }
-  ],
-  "PO-118-04": [
-   {
-    "type": "annulation",
-    "ref": null,
-    "qte": null,
-    "date": null,
-    "montant": null,
-    "note": "PO-118",
-    "extrait": "Hélices Martin nous lâche sur la PO-118"
    }
   ],
   "PO-119-01": [
@@ -824,192 +1013,24 @@
     "extrait": "Livraison prévue le 23 mars."
    }
   ],
-  "PO-120-01": [
+  "PO-113-01": [
    {
     "type": "commande",
-    "ref": "SUP-7",
-    "qte": 10,
-    "date": "2027-02-23",
-    "montant": 960.0,
-    "note": "Bon de commande PO-120",
-    "extrait": "SUP-7   Support mécanique     10   96,00 €"
-   }
-  ],
-  "PO-120-02": [
-   {
-    "type": "date_prevue",
-    "ref": "SUP-7",
-    "qte": 10,
-    "date": "2027-03-22",
-    "montant": null,
+    "ref": "CAS-1",
+    "qte": 3,
+    "date": null,
+    "montant": 267.0,
     "note": null,
-    "extrait": "Les 10 supports SUP-7 seront prêts et livrés le 22 mars."
-   }
-  ],
-  "PO-120-03": [
-   {
-    "type": "facture",
-    "ref": "SUP-7",
-    "qte": 10,
-    "date": "2027-03-04",
-    "montant": 960.0,
-    "note": "AK-204",
-    "extrait": "Facture n° AK-204 Date : 04/03/2027"
-   }
-  ],
-  "PO-120-04": [
-   {
-    "type": "changement_rib",
-    "ref": null,
-    "qte": null,
-    "date": "2027-03-08",
-    "montant": null,
-    "note": "compta@ateliers-kerdraon-paiement.example",
-    "extrait": "changement de banque, merci de régler la facture AK-204 sur notre nouveau compte"
-   }
-  ],
-  "PO-121-01": [
-   {
-    "type": "commande",
-    "ref": "RES-5",
-    "qte": 5,
-    "date": "2027-02-22",
-    "montant": 560.0,
-    "note": "Bon de commande PO-121",
-    "extrait": "RES-5   Résine époxy 5 kg    5     112,00 € Total HT : 560,00 €"
-   }
-  ],
-  "PO-121-02": [
+    "extrait": "J'ai pris 3 casques CAS-1 en magasin sur ma carte pour les nouveaux (267 €)"
+   },
    {
     "type": "reception",
-    "ref": "RES-5",
-    "qte": 3,
-    "date": "2027-03-01",
-    "montant": null,
-    "note": "Commande PO-121, reçu en bon état, signé M. Kermorvan",
-    "extrait": "Quantité livrée : 3 sur 5"
-   }
-  ],
-  "PO-121-03": [
-   {
-    "type": "date_prevue",
-    "ref": null,
-    "qte": 2,
-    "date": "2027-03-26",
-    "montant": null,
-    "note": "Reliquat PO-121, rupture chez le fournisseur",
-    "extrait": "Le solde arrivera semaine 12"
-   }
-  ],
-  "PO-121-04": [
-   {
-    "type": "facture",
-    "ref": "RES-5",
+    "ref": "CAS-1",
     "qte": 3,
     "date": "2027-03-02",
-    "montant": 336.0,
-    "note": "RP-450",
-    "extrait": "Total HT : 336,00 €"
-   }
-  ],
-  "PO-122-01": [
-   {
-    "type": "commande",
-    "ref": "OUT-22",
-    "qte": 1,
-    "date": "2027-02-22",
-    "montant": 340.0,
-    "note": "PO-122",
-    "extrait": "OUT-22 Coffret d'outillage 1 340,00 €"
-   }
-  ],
-  "PO-122-02": [
-   {
-    "type": "reception",
-    "ref": "OUT-22",
-    "qte": 1,
-    "date": "2027-02-25",
     "montant": null,
     "note": null,
-    "extrait": "Livré le 25/02/2027 à 9 h 30."
-   }
-  ],
-  "PO-122-03": [
-   {
-    "type": "facture",
-    "ref": "OUT-22",
-    "qte": 1,
-    "date": "2027-02-25",
-    "montant": 340.0,
-    "note": "OP-7001",
-    "extrait": "Total HT : 340,00 €"
-   }
-  ],
-  "PO-123-01": [
-   {
-    "type": "commande",
-    "ref": "CAI-120",
-    "qte": 2,
-    "date": "2027-02-25",
-    "montant": 530.0,
-    "note": null,
-    "extrait": "CAI-120 Caisse de transport 2 265,00 €"
-   }
-  ],
-  "PO-123-02": [],
-  "PO-123-03": [
-   {
-    "type": "date_prevue",
-    "ref": null,
-    "qte": null,
-    "date": "2027-03-11",
-    "montant": null,
-    "note": null,
-    "extrait": "vous les aurez jeudi"
-   }
-  ],
-  "PO-124-01": [
-   {
-    "type": "commande",
-    "ref": "OMB-50",
-    "qte": 1,
-    "date": "2027-02-18",
-    "montant": 1980.0,
-    "note": "PO-124",
-    "extrait": "OMB-50 Câble ombilical 50 m 1 1 980,00 €"
-   }
-  ],
-  "PO-124-02": [
-   {
-    "type": "date_prevue",
-    "ref": "OMB-50",
-    "qte": 1,
-    "date": "2027-03-10",
-    "montant": null,
-    "note": null,
-    "extrait": "Nous visons une livraison le 10 mars."
-   }
-  ],
-  "PO-124-03": [
-   {
-    "type": "date_prevue",
-    "ref": null,
-    "qte": null,
-    "date": "2027-03-10",
-    "montant": null,
-    "note": "Colis CO5518, réf. client PO-124",
-    "extrait": "Livraison estimée : 10/03/2027"
-   }
-  ],
-  "PO-124-04": [
-   {
-    "type": "date_prevue",
-    "ref": null,
-    "qte": null,
-    "date": "2027-03-12",
-    "montant": null,
-    "note": null,
-    "extrait": "Nouvelle livraison estimée : 12/03/2027"
+    "extrait": "je les ai avec moi"
    }
   ]
  }
