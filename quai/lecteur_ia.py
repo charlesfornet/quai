@@ -36,9 +36,9 @@ CONSIGNE = """Tu lis un document lié aux achats d'une petite entreprise et tu l
 
 Types de faits :
 - commande : notre bon de commande, ou un achat annoncé par un collègue (qte, montant total). Pas la confirmation du fournisseur, ni le rappel de commande sur une facture.
-- date_prevue : une date d'arrivée promise par le fournisseur ou le transporteur, ou le jour confirmé d'une réservation. Jamais une « livraison souhaitée », ni une date de départ ou d'expédition. Un fait par lot si les dates diffèrent. qte seulement si elle est dite ou évidente.
+- date_prevue : une date d'arrivée promise par le fournisseur ou le transporteur, ou le jour confirmé d'une réservation. Jamais une « livraison souhaitée ». Si le message repousse une date d'arrivée déjà connue, la nouvelle date compte, même si le verbe est « partir ». Un fait par lot si les dates diffèrent. qte seulement si elle est dite ou évidente.
 - reception : du matériel est arrivé chez nous, ou un collègue l'a déjà avec lui (qte réellement reçue, date). Pas un retour reçu par le fournisseur.
-- defaut : du matériel reçu est inutilisable (qte).
+- defaut : du matériel reçu chez nous est inutilisable (qte). Pas le fournisseur qui accuse réception d'un retour.
 - blocage / deblocage : la livraison est suspendue sans nouvelle date, y compris si le fournisseur attend notre accord ; ou la cause est levée, y compris par un accord donné (note : la raison, courte).
 - remplacement : référence remplacée (ref : l'ancienne, note : la nouvelle).
 - annulation : le fournisseur ne livrera pas.
@@ -82,9 +82,23 @@ def main():
     cle = os.environ.get("ANTHROPIC_API_KEY")
     if not cle:
         sys.exit("ANTHROPIC_API_KEY absente : le lecteur IA ne tourne pas.")
-    docs = lire()
-    with ThreadPoolExecutor(6) as ex:
-        faits = dict(zip([d["id"] for d in docs], ex.map(lambda d: lire_doc(d, cle), docs), strict=True))
+    from quai.controle import controler
+    from quai.passe import contexte
+    from quai.registre import etat
+    from quai.scenarios import CO
+    docs, par_po = lire(), {}
+    for d in sorted(docs, key=lambda d: (d["date"], d["id"])):
+        par_po.setdefault(d["id"][:6], []).append(d)
+
+    def suivre(po):
+        """Dans l'ordre d'arrivée, chaque document est lu en sachant ce que les précédents ont appris, comme en direct."""
+        deja, sortie = [], {}
+        for d in par_po[po]:
+            sortie[d["id"]] = lire_doc(d, cle, contexte(po, {po: etat(CO[po], deja, d["date"])}))
+            deja.append({**d, "faits": controler(sortie[d["id"]], CO[po], d, interne=True)})
+        return sortie
+    with ThreadPoolExecutor(8) as ex:
+        faits = {k: v for r in ex.map(suivre, par_po) for k, v in r.items()}
     CACHE.write_text(json.dumps({"modele": MODELE, "faits": faits}, ensure_ascii=False, indent=1), "utf-8")
     print(f"{len(docs)} documents lus par {MODELE}")
 

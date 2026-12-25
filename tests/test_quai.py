@@ -90,3 +90,20 @@ def test_reservation_le_jour_meme():
         return next(x for x in essai["lignes"] if x["ref"] == "LOC-BAT")["verdict"]
     assert bateau("2027-03-05") == "attendu"
     assert bateau("2027-03-09") == "bloque"
+
+
+def _sans(doc_id):
+    return photo(CO, [{**d, "faits": [] if d["id"] == doc_id else d["faits"]} for d in DOCS], BESOINS, ARTICLES, AUJOURDHUI)
+
+
+def test_message_pas_compris_ne_passe_jamais_en_silence():
+    """Le mail « comptez plutôt le 19 » n'est pas compris : Quai ne doit pas dire que les batteries arrivent à temps."""
+    p = _sans("PO-101-06")
+    x = next(x for x in p["besoins"][0]["lignes"] if x["ref"] == "BAT-48")
+    assert (x["verdict"], x["doc"]) == ("inconnu", "PO-101-06")
+
+
+def test_livraison_annoncee_deux_fois():
+    docs = [{**d, "faits": [*d["faits"], {"type": "reception", "ref": "BAT-48", "qte": 4, "date": None, "montant": None, "note": None, "extrait": "4 batteries reçues"}]}
+            if d["id"] == "PO-101-05" else d for d in DOCS]
+    assert photo(CO, docs, BESOINS, ARTICLES, AUJOURDHUI)["etats"]["PO-101"]["bon"] == 4

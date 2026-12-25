@@ -10,7 +10,7 @@ from quai.controle import controler
 from quai.file import DEBUT, FIN, traiter_relances, traiter_tri
 from quai.rattachement import rattacher
 from quai.registre import photo
-from quai.scenarios import ARTICLES, AUJOURDHUI, BESOINS, CO
+from quai.scenarios import ARTICLES, AUJOURDHUI, BESOINS, CO, documents
 
 A = "boite+quai@demo.example"
 
@@ -18,6 +18,7 @@ A = "boite+quai@demo.example"
 @pytest.fixture(autouse=True)
 def adresse(monkeypatch):
     monkeypatch.setenv("QUAI_ADRESSE", "boite@demo.example")
+    monkeypatch.setattr(passe, "docs_reference", lambda: (documents(), "reference"))  # les tests ne dépendent pas de ce que l'IA a lu
 
 
 def courriel(texte, objet="Info livraison", de="Visiteur <visiteur@test.example>", mid="<a@test>", **entetes):

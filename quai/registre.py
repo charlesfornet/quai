@@ -8,15 +8,21 @@ Règles, dans l'ordre :
 3. La date écrite sur une facture ne remplace jamais une promesse : si elle diffère, on signale la contradiction.
 4. Un blocage (douane, accord attendu) suspend la date tant qu'il n'est pas levé.
 5. Deux documents du même jour qui annoncent la même quantité parlent de la même livraison.
-6. Dans le doute, on ne dit pas « prêt ».
+6. Un message qui parle de date ou d'incident et dont on n'a rien tiré suspend la conclusion.
+7. Dans le doute, on ne dit pas « prêt ».
 """
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 SILENCE_JOURS = 10
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 JOURS = "lundi mardi mercredi jeudi vendredi samedi dimanche".split()
+
+
+# Un message qui parle de date ou d'incident, et dont on n'a rien tiré : il faut qu'une personne le lise.
+PARLANT = re.compile(r"\b\d{1,2}(er)? ?(jan|fév|mar|avr|mai|juin|juil|ao|sep|oct|nov|déc)|\ble \d{1,2}\b|\d{2}/\d{2}|retard|report|décal|annul|imposs|souci|problème|rupture|delay|late\b|cancel", re.I)
 
 
 def jour(iso, semaine=True):
@@ -33,10 +39,13 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
     """docs : documents datés au plus tard de `au`, chacun avec ses faits."""
     q = commande["qte"]
     e = {"po": commande["po"], "recu": 0, "defaut": 0, "lots": [], "blocage": None, "annulee": None, "remplacee_par": None,
-         "alertes": [], "factures": [], "historique": [], "passee": False, "bloc_doc": None}
+         "alertes": [], "a_relire": None, "factures": [], "historique": [], "passee": False, "bloc_doc": None}
     date_facture, vues = None, []
     for d in [d for d in docs if d["date"] <= au]:
         promesses = []
+        if not d["faits"] and d["genre"] in ("Mail", "Suivi de colis") and PARLANT.search(d["texte"]):
+            e["a_relire"] = {"doc": d["id"], "extrait": PARLANT.search(d["texte"])[0]}
+            e["historique"].append({"date": d["date"], "texte": "Message pas compris, à lire", "ton": "mal", **e["a_relire"]})
         for x in d["faits"]:
             t = x["type"]
             src = {"doc": d["id"], "extrait": x["extrait"]}
@@ -52,6 +61,8 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
                 n = x["qte"] or 0
                 if any(v == (d["date"], n) for v in vues):  # le bon de livraison, puis un collègue qui l'annonce : une seule livraison
                     continue
+                if e["recu"] + n > q + e["defaut"]:  # plus que commandé : quelqu'un reparle d'une livraison déjà comptée
+                    continue
                 vues.append((d["date"], n))
                 e["recu"] += n
                 e["historique"].append({"date": d["date"], "texte": f"{n} reçu{'s' if n > 1 else ''} sur {q}", "ton": "ok", **src})
@@ -61,6 +72,8 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
                     lot["qte"] -= pris
                     reste -= pris
                 e["lots"] = [x for x in e["lots"] if x["qte"]]
+            elif t == "defaut" and e["defaut"] >= (x["qte"] or 1) and any(y["type"] == "date_prevue" for y in d["faits"]):
+                continue  # le fournisseur accuse réception du retour et annonce le remplaçant : ce n'est pas un nouveau défaut
             elif t == "defaut":
                 e["defaut"] += x["qte"] or 1
                 e["historique"].append({"date": d["date"], "texte": f"{x['qte'] or 1} défectueux", "ton": "mal", **src})
@@ -88,6 +101,7 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
                                      "montant": sum(y["montant"] for y in e["factures"]), **src})
                 e["historique"].append({"date": d["date"], "texte": "Demande de changement de RIB", "ton": "mal", **src})
         if promesses:
+            e["a_relire"] = None
             manque = q - (e["recu"] - e["defaut"])
             avant = max((x["date"] for x in e["lots"]), default=None)
             lots = [{"qte": x["qte"] or manque, "date": x["date"], **s} for x, s in promesses]
@@ -112,6 +126,8 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
     e["manque"] = max(0, q - e["bon"])
     if e["annulee"]:
         e["manque"] = 0
+    if e["a_relire"] and e["manque"]:
+        e["alertes"].append({"type": "a_relire", "titre": "Message à lire", "date": au, "texte": "Un message parle d'une date ou d'un souci, et Quai ne l'a pas compris. Il ne conclut rien tant que personne ne l'a lu.", **e["a_relire"]})
     _alertes(e, commande, date_facture, au)
     e["statut"], e["raison"] = _statut(e, commande, au)
     return e
@@ -179,6 +195,9 @@ def besoin(b: dict, commandes: dict, etats: dict, au: str) -> dict:
         ligne = {"ref": ref, "besoin": n, "la": min(la, n), "po": s["po"] if s else (lots[-1]["po"] if lots else principal)}
         if la >= n:
             ligne |= {"verdict": "la", "texte": "Sur place"}
+        elif a_temps >= n and any(etats[p]["a_relire"] and etats[p]["manque"] for p in pos):
+            p = next(p for p in pos if etats[p]["a_relire"] and etats[p]["manque"])
+            ligne |= {"verdict": "inconnu", "po": p, "texte": "Un message pas compris, à lire avant de conclure", **etats[p]["a_relire"]}
         elif a_temps >= n:
             cumul, quand = la, None
             for x in lots:

@@ -1,4 +1,4 @@
-"""Le vrai examen : 20 mails écrits après les corrections, que ni les règles ni la consigne de l'IA n'ont vus.
+"""Le vrai examen : 20 mails écrits à part, qui n'ont jamais servi à corriger les règles ni la consigne de l'IA.
 
 On passe par la chaîne complète : retrouver la commande, lire, contrôler, mettre à jour. Un mail est juste si la commande
 trouvée est la bonne et si elle finit exactement dans l'état attendu. Résultat gardé dans docs/examen.json, sans retouche.
@@ -55,8 +55,8 @@ def examen(cle: str | None) -> dict:
             lus, lecteur = lire(d, po, etats, cle)
             vrais = [f(a[0], "x", CO[po]["ref"], a[1], a[2], a[3] if len(a) > 3 else None, "BM-88" if a[0] == "facture" else de) for a in attendus]
 
-            def fin(faits, po=po):
-                e = photo(CO, [*base, {"id": "R-n", "po": po, "date": AUJOURDHUI, "genre": "Mail", "faits": faits}], BESOINS, ARTICLES, AUJOURDHUI)["etats"][po]
+            def fin(faits, po=po, texte=texte):
+                e = photo(CO, [*base, {"id": "R-n", "po": po, "date": AUJOURDHUI, "genre": "Mail", "texte": texte, "faits": faits}], BESOINS, ARTICLES, AUJOURDHUI)["etats"][po]
                 return resume(e), len(e["factures"])
             juste = fin(lus) == fin(vrais)
         out.append({"objet": objet, "texte": texte, "attendu": po, "trouve": trouve, "juste": juste, "lecteur": lecteur, "faits": lus})
