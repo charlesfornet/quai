@@ -47,6 +47,7 @@ Types de faits :
 
 Règles :
 - Dates au format AAAA-MM-JJ. Calcule les dates relatives à partir de la date du document. « Semaine 12 » veut dire le vendredi de la semaine ISO 12.
+- « Trois jours de retard » se calcule à partir de la date déjà connue, si elle est donnée.
 - Ne retiens pas une ancienne date citée pour dire qu'elle n'est plus valable.
 - ref : une référence du catalogue, ou null.
 - extrait : recopie mot pour mot le passage qui prouve le fait, 15 mots au plus.
@@ -64,9 +65,9 @@ def garder(faits: list[dict], texte: str) -> list[dict]:
     return [f for f in faits if f["extrait"] and _norme(f["extrait"]) in t]
 
 
-def lire_doc(d: dict, cle: str) -> list[dict]:
+def lire_doc(d: dict, cle: str, contexte: str = "") -> list[dict]:
     demande = (f"Catalogue : {', '.join(f'{r} ({n})' for r, n in ARTICLES.items())}\n\nDate du document : {d['date']}\nType : {d['genre']}\n"
-               f"De : {d['de']}\nObjet : {d['objet']}\n\n<document>\n{d['texte']}\n</document>")
+               f"De : {d['de']}\nObjet : {d['objet']}\n" + (f"Déjà connu : {contexte}\n" if contexte else "") + f"\n<document>\n{d['texte']}\n</document>")
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=90,
                       headers={"x-api-key": cle, "anthropic-version": "2026-10-21", "content-type": "application/json"},
                       json={"model": MODELE, "max_tokens": 2000, "system": CONSIGNE, "messages": [{"role": "user", "content": demande}],

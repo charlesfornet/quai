@@ -6,28 +6,41 @@ Projet de Charles Fornet, conçu et construit en pilotant des agents IA. L'entre
 
 ## Comment ça marche
 
-1. **Lire** (`lecteur_ia.py`) : l'IA transforme chaque document en faits (« 2 batteries promises le 19 mars ») et recopie le passage qui le prouve. Un fait sans passage exact est jeté.
-2. **Conclure** (`registre.py`) : des règles écrites, sans IA, reconstituent chaque commande et repèrent retards, livraisons partielles, doublons, écarts de prix et changements de RIB.
-3. **Montrer** (`site/`) : un verdict par événement, la preuve de chaque ligne, les relances à relire. Rien ne part tout seul.
+1. **Relever** (`boite.py`) : une vraie boîte mail, consultée en lecture seule. Robots, listes et messages déjà vus sont ignorés. Les PDF joints sont lus.
+2. **Rattacher** (`rattachement.py`) : retrouver la commande, même sans numéro. En cas de doute, une personne choisit.
+3. **Lire** (`lecteur_ia.py`) : l'IA transforme le document en faits et recopie le passage qui le prouve. Un fait sans passage exact est jeté. Si l'IA est en panne, un lecteur à règles prend le relais, et la page le dit.
+4. **Contrôler** (`controle.py`) : un mail vient de l'extérieur. Chaque champ est vérifié avant d'entrer dans le registre.
+5. **Conclure** (`registre.py`) : des règles écrites, sans IA, reconstituent chaque commande et repèrent retards, livraisons partielles, doublons, écarts de prix et changements de RIB.
+6. **Valider** (`file.py`) : chaque relance est un ticket GitHub. On corrige, on pose l'étiquette `envoyer`, le message part. Rien ne part sans ça.
+
+Le tout tourne dans GitHub Actions (`.github/workflows/quai.yml`), toutes les 10 minutes en théorie. GitHub prend souvent du retard : pour une démo, lancer le passage à la main.
+
+## Brancher
+
+Dans Settings, Secrets and variables, Actions :
+
+| Secret | Rôle |
+|---|---|
+| `QUAI_ADRESSE` | adresse Gmail réservée à la démo |
+| `QUAI_MOT_DE_PASSE` | mot de passe d'application de cette adresse |
+| `ANTHROPIC_API_KEY` | lecture par l'IA |
+
+Sans eux, le site marche avec les documents de départ.
 
 ## Fiabilité
 
-Les faits à trouver sont connus d'avance, donc chaque lecteur est noté (`python -m quai.mesure`).
+`python -m quai.mesure` compare chaque lecteur aux 90 faits connus d'avance, et teste le rattachement après avoir effacé les numéros de commande. Les résultats sont sur la page « Fiabilité ». Pour noter l'IA : onglet Actions, « Quai », case « lecture_ia ».
 
-- Sans IA : 71/90 faits, 4 inventés, 15/24 commandes justes
-- Avec IA : à lancer avec une clé (onglet Actions, « Quai », case « lecture_ia »).
-
-Tant que l'IA n'a pas tourné, le site utilise la lecture de référence, et le dit.
-
-## Lancer
+## Lancer chez soi
 
     pip install -r requirements.txt      # et pdftotext (paquet poppler-utils)
-    python -m quai.corpus                # réécrit les documents
     pytest -q
-    python -m quai.site && python -m http.server -d site
+    mkdir -p entrants && cp mon-mail.eml entrants/   # simule la boîte
+    python -m quai.passe && python -m quai.site && python -m http.server -d site
 
-## Limites
+## Données et limites
 
-- Documents fictifs : de vraies boîtes mail seront plus difficiles.
-- Chaque document est déjà rattaché à sa commande. En vrai, il faut aussi trouver laquelle.
-- Aucun branchement à une vraie messagerie. Dans une entreprise de défense, il faudrait d'abord décider où les données sont lues et par quel modèle.
+- Les documents de départ sont fictifs. De vraies boîtes mail seront plus difficiles.
+- Le texte des mails reçus s'affiche sur la page publique, sans l'adresse. Il est gardé dans le cache de GitHub Actions, jamais dans le dépôt.
+- Dans la démo, n'importe qui peut jouer le fournisseur. En entreprise, un expéditeur inconnu serait vérifié d'abord.
+- Dans une entreprise de défense, il faudrait d'abord décider où les données sont lues, et par quel modèle.

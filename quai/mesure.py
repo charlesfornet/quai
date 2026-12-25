@@ -51,6 +51,22 @@ def mesurer(nom: str, faits: dict[str, list]) -> dict:
             "verdicts": {x["id"]: x["verdict"] for x in a["besoins"]}}
 
 
+def mesurer_rattachement() -> dict:
+    """Le test dur : on efface le numéro de commande de chaque document et on regarde s'il retrouve la bonne."""
+    import re
+
+    from quai.rattachement import rattacher
+    bon, tri, faux = 0, 0, []
+    for d in lire():
+        vrai = d["id"][:6]
+        x = {**d, "objet": re.sub(r"PO-\d{3}", "", d["objet"]), "texte": re.sub(r"PO-\d{3}", "", d["texte"])}
+        po = rattacher(x, CO, ARTICLES)["po"]
+        bon, tri = bon + (po == vrai), tri + (po is None)
+        if po and po != vrai:
+            faux.append({"doc": d["id"], "choisi": po})
+    return {"total": bon + tri + len(faux), "bons": bon, "a_trier": tri, "faux": faux}
+
+
 def tout() -> list[dict]:
     out = [mesurer("Sans IA", {d["id"]: lecteur_regles.lire_doc(d) for d in lire()})]
     p = RACINE / "docs" / "lecture_ia.json"
@@ -64,3 +80,5 @@ if __name__ == "__main__":
     for m in tout():
         print(f"{m['nom']} : {m['trouves']}/{m['faits']} faits, {m['inventes']} inventés, {m['commandes_justes']}/{m['commandes']} commandes justes")
         print("  fausses :", ", ".join(m["commandes_fausses"]))
+    r = mesurer_rattachement()
+    print(f"Rattachement sans numéro : {r['bons']}/{r['total']} justes, {r['a_trier']} à trier, {len(r['faux'])} faux {r['faux']}")

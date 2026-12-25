@@ -1,42 +1,69 @@
 name: Quai
 
 on:
-  push:
-    branches: [main]
+  push: {branches: [main]}
+  schedule: [{cron: "3-59/10 * * * *"}]
+  issues: {types: [labeled]}
+  issue_comment: {types: [created]}
   workflow_dispatch:
     inputs:
       lecture_ia:
-        description: "Relire les 90 documents avec l'IA (utilise la clé ANTHROPIC_API_KEY)"
+        description: "Noter l'IA sur les 90 documents de départ"
         type: boolean
         default: false
 
-permissions: {contents: write, pages: write, id-token: write}
+permissions: {contents: write, issues: write, pages: write, id-token: write}
 concurrency: {group: quai, cancel-in-progress: false}
 
 jobs:
-  tout:
+  passe:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Un ticket ne déclenche un passage que si c'est le propriétaire qui agit.
+    if: >-
+      (github.event_name != 'issues' && github.event_name != 'issue_comment') ||
+      github.event.sender.login == github.repository_owner
     environment: {name: github-pages}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-      - run: pip install -r requirements.txt
-      - run: ruff check .
-      - run: pytest -q
-      - name: Lecture par l'IA
+      - run: pip install -q -r requirements.txt
+      - if: github.event_name == 'push'
+        run: ruff check . && pytest -q
+      - name: Retrouver la mémoire
+        uses: actions/cache/restore@v4
+        with: {path: etat, key: "etat-${{ github.run_id }}", restore-keys: etat-}
+      - name: Noter l'IA
         if: inputs.lecture_ia
         env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
         run: |
           python -m quai.lecteur_ia
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/lecture_ia.json && git commit -m "Lecture par l'IA" && git push
-      - run: python -m quai.mesure
-      - run: python -m quai.site
-      - uses: actions/configure-pages@v5
+          git add docs/lecture_ia.json
+          git diff --cached --quiet || (git commit -m "Lecture par l'IA" && git push)
+      - name: Passage
+        id: passage
+        env:
+          QUAI_ADRESSE: ${{ secrets.QUAI_ADRESSE }}
+          QUAI_MOT_DE_PASSE: ${{ secrets.QUAI_MOT_DE_PASSE }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m quai.passe
+      - name: Garder la mémoire
+        if: always() && steps.passage.outputs.change == 'oui'
+        uses: actions/cache/save@v4
+        with: {path: etat, key: "etat-${{ github.run_id }}-${{ github.run_attempt }}"}
+      - name: Construire le site
+        env: {QUAI_ADRESSE_PUBLIQUE: "${{ secrets.QUAI_ADRESSE }}"}
+        run: python -m quai.site
+      - if: github.event_name != 'schedule' || steps.passage.outputs.change == 'oui'
+        uses: actions/configure-pages@v5
         with: {enablement: true}
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'schedule' || steps.passage.outputs.change == 'oui'
+        uses: actions/upload-pages-artifact@v3
         with: {path: site}
-      - uses: actions/deploy-pages@v4
+      - if: github.event_name != 'schedule' || steps.passage.outputs.change == 'oui'
+        uses: actions/deploy-pages@v4
