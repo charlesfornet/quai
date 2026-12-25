@@ -32,7 +32,7 @@ def docs_reference():
     docs, p = documents(), RACINE / "docs" / "lecture_ia.json"
     if p.exists():
         faits = json.loads(p.read_text("utf-8"))["faits"]
-        return [{**d, "faits": faits.get(d["id"], [])} for d in docs], "ia"
+        return [{**d, "faits": controler(faits.get(d["id"], []), CO[d["po"]], d, interne=True)} for d in docs], "ia"
     return docs, "reference"
 
 

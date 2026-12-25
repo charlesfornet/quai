@@ -7,7 +7,8 @@ Règles, dans l'ordre :
 2. Entre deux dates promises, la plus récente du fournisseur ou du transporteur gagne.
 3. La date écrite sur une facture ne remplace jamais une promesse : si elle diffère, on signale la contradiction.
 4. Un blocage (douane, accord attendu) suspend la date tant qu'il n'est pas levé.
-5. Dans le doute, on ne dit pas « prêt ».
+5. Deux documents du même jour qui annoncent la même quantité parlent de la même livraison.
+6. Dans le doute, on ne dit pas « prêt ».
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
     q = commande["qte"]
     e = {"po": commande["po"], "recu": 0, "defaut": 0, "lots": [], "blocage": None, "annulee": None, "remplacee_par": None,
          "alertes": [], "factures": [], "historique": [], "passee": False, "bloc_doc": None}
-    date_facture = None
+    date_facture, vues = None, []
     for d in [d for d in docs if d["date"] <= au]:
         promesses = []
         for x in d["faits"]:
@@ -49,6 +50,9 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
                     promesses.append((x, src))
             elif t == "reception":
                 n = x["qte"] or 0
+                if any(v == (d["date"], n) for v in vues):  # le bon de livraison, puis un collègue qui l'annonce : une seule livraison
+                    continue
+                vues.append((d["date"], n))
                 e["recu"] += n
                 e["historique"].append({"date": d["date"], "texte": f"{n} reçu{'s' if n > 1 else ''} sur {q}", "ton": "ok", **src})
                 reste = n
@@ -60,6 +64,8 @@ def etat(commande: dict, docs: list[dict], au: str) -> dict:
             elif t == "defaut":
                 e["defaut"] += x["qte"] or 1
                 e["historique"].append({"date": d["date"], "texte": f"{x['qte'] or 1} défectueux", "ton": "mal", **src})
+            elif t == "blocage" and any(y["type"] == "date_prevue" for y in d["faits"]):
+                e["historique"].append({"date": d["date"], "texte": x["note"] or "Retard annoncé", "ton": "mal", **src})  # un souci, mais une date : pas un blocage
             elif t == "blocage":
                 e["blocage"] = {"note": x["note"], "date": d["date"], **src}
                 e["historique"].append({"date": d["date"], "texte": x["note"] or "Livraison bloquée", "ton": "mal", **src})

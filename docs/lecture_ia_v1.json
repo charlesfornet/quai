@@ -1,0 +1,1296 @@
+{
+ "modele": "claude-haiku-5-5",
+ "faits": {
+  "PO-101-01": [
+   {
+    "type": "commande",
+    "ref": "BAT-48",
+    "qte": 6,
+    "date": "2027-02-16",
+    "montant": 5340.0,
+    "note": "PO-101",
+    "extrait": "BAT-48 Batterie lithium 48 V 6 890,00 € Total HT : 5 340,00 €"
+   }
+  ],
+  "PO-101-02": [
+   {
+    "type": "commande",
+    "ref": "BAT-48",
+    "qte": 6,
+    "date": null,
+    "montant": null,
+    "note": null,
+    "extrait": "Nous confirmons la commande de 6 batteries BAT-48."
+   },
+   {
+    "type": "date_prevue",
+    "ref": "BAT-48",
+    "qte": 6,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison prévue le 12 mars."
+   }
+  ],
+  "PO-101-03": [
+   {
+    "type": "commande",
+    "ref": "BAT-48",
+    "qte": 6,
+    "date": null,
+    "montant": 5340.0,
+    "note": "PO-101",
+    "extrait": "Votre commande : PO-101"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "BAT-48",
+    "qte": 6,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": null,
+    "extrait": "Date de livraison : 12/03/2027"
+   },
+   {
+    "type": "facture",
+    "ref": "BAT-48",
+    "qte": 6,
+    "date": "2027-03-02",
+    "montant": 5340.0,
+    "note": "V-2210",
+    "extrait": "Facture n° V-2210"
+   }
+  ],
+  "PO-101-04": [
+   {
+    "type": "reception",
+    "ref": "BAT-48",
+    "qte": 4,
+    "date": "2027-03-05",
+    "montant": null,
+    "note": null,
+    "extrait": "Quantité livrée : 4 sur 6"
+   }
+  ],
+  "PO-101-05": [
+   {
+    "type": "reception",
+    "ref": "BAT-48",
+    "qte": 4,
+    "date": "2027-03-05",
+    "montant": null,
+    "note": "Pour la PO-101 ; il en manque 2",
+    "extrait": "4 batteries reçues ce matin pour la PO-101, il en manque 2"
+   }
+  ],
+  "PO-101-06": [
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": 2,
+    "date": "2027-03-19",
+    "montant": null,
+    "note": "Date de départ annoncée pour les deux dernières pièces du reliquat, en remplacement du 12 mars",
+    "extrait": "Les deux dernières ne partiront pas le 12 comme prévu, comptez plutôt le 19."
+   }
+  ],
+  "PO-102-01": [
+   {
+    "type": "commande",
+    "ref": "CNX-8M",
+    "qte": 12,
+    "date": null,
+    "montant": 552.0,
+    "note": null,
+    "extrait": "CNX-8M Connecteur étanche 8 broches 12 46,00 € Total HT : 552,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-05",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison souhaitée : 05/03/2027"
+   }
+  ],
+  "PO-102-02": [
+   {
+    "type": "remplacement",
+    "ref": "CNX-8M",
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "CNX-8M-B",
+    "extrait": "La référence CNX-8M n'est plus fabriquée. Nous vous proposons la CNX-8M-B"
+   }
+  ],
+  "PO-102-03": [],
+  "PO-102-04": [
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": 12,
+    "date": "2027-02-26",
+    "montant": null,
+    "note": "Référence annoncée : CNX-8M-B, absente du catalogue",
+    "extrait": "Les 12 connecteurs CNX-8M-B partent demain, vous les aurez le 26 février."
+   }
+  ],
+  "PO-102-05": [
+   {
+    "type": "reception",
+    "ref": "CNX-8M",
+    "qte": 12,
+    "date": "2027-02-26",
+    "montant": null,
+    "note": "Commande PO-102",
+    "extrait": "Quantité livrée : 12"
+   }
+  ],
+  "PO-102-06": [
+   {
+    "type": "facture",
+    "ref": "CNX-8M",
+    "qte": 12,
+    "date": "2027-02-26",
+    "montant": 552.0,
+    "note": "CA-0871",
+    "extrait": "Facture n° CA-0871 Date : 26/02/2027 Votre commande : PO-102"
+   }
+  ],
+  "PO-103-01": [
+   {
+    "type": "commande",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-17",
+    "montant": 180.0,
+    "note": "PO-103",
+    "extrait": "ORG-70 Joint torique 70 mm 100 1,80 € Total HT : 180,00 €"
+   }
+  ],
+  "PO-103-02": [
+   {
+    "type": "commande",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": null,
+    "montant": null,
+    "note": "PO-103",
+    "extrait": "Thank you for your order. 100 pcs ORG-70 will ship this week"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-25",
+    "montant": null,
+    "note": null,
+    "extrait": "delivery expected on 25 February"
+   }
+  ],
+  "PO-103-03": [
+   {
+    "type": "reception",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-25",
+    "montant": null,
+    "note": null,
+    "extrait": "Livré le 25/02/2027 à 10 h 12, signé KERMORVAN."
+   }
+  ],
+  "PO-103-04": [
+   {
+    "type": "facture",
+    "ref": "ORG-70",
+    "qte": 100,
+    "date": "2027-02-26",
+    "montant": 180.0,
+    "note": "NS-3302",
+    "extrait": "Facture n° NS-3302 Date : 26/02/2027"
+   }
+  ],
+  "PO-104-01": [
+   {
+    "type": "commande",
+    "ref": "ANT-IR",
+    "qte": 2,
+    "date": "2027-02-18",
+    "montant": 1280.0,
+    "note": "PO-104",
+    "extrait": "ANT-IR Antenne satellite 2 640,00 €"
+   }
+  ],
+  "PO-104-02": [
+   {
+    "type": "commande",
+    "ref": "ANT-IR",
+    "qte": 2,
+    "date": "2027-02-19",
+    "montant": null,
+    "note": "PO-104",
+    "extrait": "Order confirmed, 2 x ANT-IR."
+   },
+   {
+    "type": "date_prevue",
+    "ref": "ANT-IR",
+    "qte": null,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": null,
+    "extrait": "Estimated arrival March 8."
+   }
+  ],
+  "PO-104-03": [
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": "Colis SL9920, réf. client PO-104",
+    "extrait": "Livraison estimée : 08/03/2027"
+   }
+  ],
+  "PO-104-04": [
+   {
+    "type": "blocage",
+    "ref": null,
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "Colis retenu en douane, facture pro forma manquante",
+    "extrait": "Colis retenu en douane. Document manquant : facture pro forma."
+   }
+  ],
+  "PO-105-01": [
+   {
+    "type": "commande",
+    "ref": "HYD-2",
+    "qte": 4,
+    "date": "2027-02-16",
+    "montant": 4600.0,
+    "note": "PO-105",
+    "extrait": "Bon de commande PO-105"
+   }
+  ],
+  "PO-105-02": [
+   {
+    "type": "commande",
+    "ref": "HYD-2",
+    "qte": 4,
+    "date": null,
+    "montant": null,
+    "note": "PO-105",
+    "extrait": "Commande bien enregistrée."
+   },
+   {
+    "type": "date_prevue",
+    "ref": "HYD-2",
+    "qte": 4,
+    "date": "2027-03-03",
+    "montant": null,
+    "note": null,
+    "extrait": "Vos 4 hydrophones seront livrés le 3 mars."
+   }
+  ],
+  "PO-105-03": [
+   {
+    "type": "reception",
+    "ref": "HYD-2",
+    "qte": 4,
+    "date": "2027-03-03",
+    "montant": null,
+    "note": "Commande PO-105",
+    "extrait": "HYD-2 Hydrophone Quantité livrée : 4"
+   }
+  ],
+  "PO-105-04": [
+   {
+    "type": "defaut",
+    "ref": "HYD-2",
+    "qte": 1,
+    "date": null,
+    "montant": null,
+    "note": "A pris l'eau au test en bassin",
+    "extrait": "un est mort. Il a pris l'eau au test en bassin."
+   }
+  ],
+  "PO-105-05": [
+   {
+    "type": "reception",
+    "ref": "HYD-2",
+    "qte": 1,
+    "date": null,
+    "montant": null,
+    "note": "Hydrophone retourné reçu par le fournisseur",
+    "extrait": "Bien reçu pour l'hydrophone défectueux"
+   },
+   {
+    "type": "defaut",
+    "ref": "HYD-2",
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "Hydrophone défectueux, sous garantie",
+    "extrait": "Bien reçu pour l'hydrophone défectueux, il est sous garantie"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "HYD-2",
+    "qte": null,
+    "date": "2027-03-16",
+    "montant": null,
+    "note": "Arrivée du remplaçant, mardi 16",
+    "extrait": "Le remplaçant sera chez vous mardi 16"
+   }
+  ],
+  "PO-105-06": [
+   {
+    "type": "commande",
+    "ref": "HYD-2",
+    "qte": 4,
+    "date": null,
+    "montant": 4600.0,
+    "note": "PO-105",
+    "extrait": "Votre commande : PO-105"
+   },
+   {
+    "type": "facture",
+    "ref": "HYD-2",
+    "qte": 4,
+    "date": "2027-03-05",
+    "montant": 4600.0,
+    "note": "HS-1190",
+    "extrait": "Total HT : 4 600,00 €"
+   }
+  ],
+  "PO-106-01": [
+   {
+    "type": "commande",
+    "ref": "BAL-1",
+    "qte": 2,
+    "date": "2027-02-22",
+    "montant": 620.0,
+    "note": null,
+    "extrait": "BAL-1   Balise de repérage     2   310,00 €"
+   }
+  ],
+  "PO-106-02": [
+   {
+    "type": "commande",
+    "ref": "BAL-1",
+    "qte": 2,
+    "date": null,
+    "montant": null,
+    "note": null,
+    "extrait": "notre commande de 2 balises BAL-1"
+   }
+  ],
+  "PO-106-03": [],
+  "PO-107-01": [
+   {
+    "type": "commande",
+    "ref": "GIL-50",
+    "qte": 5,
+    "date": null,
+    "montant": 390.0,
+    "note": null,
+    "extrait": "GIL-50 Gilet de flottaison 5 78,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison souhaitée : 08/03/2027"
+   }
+  ],
+  "PO-107-02": [
+   {
+    "type": "commande",
+    "ref": "GIL-50",
+    "qte": 5,
+    "date": null,
+    "montant": null,
+    "note": "PO-107",
+    "extrait": "vos 5 gilets GIL-50 sont en stock"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "GIL-50",
+    "qte": 5,
+    "date": "2027-03-02",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison le 2 mars"
+   }
+  ],
+  "PO-107-03": [
+   {
+    "type": "reception",
+    "ref": "GIL-50",
+    "qte": 5,
+    "date": "2027-03-02",
+    "montant": null,
+    "note": "Colis SM2204, réf client PO-107, déposé à l'accueil",
+    "extrait": "Livré le 02/03/2027 à 16 h 40, déposé à l'accueil. Contenu : GIL-50 x 5"
+   }
+  ],
+  "PO-107-04": [],
+  "PO-107-05": [],
+  "PO-107-06": [
+   {
+    "type": "facture",
+    "ref": "GIL-50",
+    "qte": 5,
+    "date": "2027-03-03",
+    "montant": 390.0,
+    "note": "SE-771",
+    "extrait": "Facture n° SE-771 Date : 03/03/2027 Votre commande : PO-107 GIL-50 Gilet de flottaison 5 Total HT : 390,00 €"
+   }
+  ],
+  "PO-108-01": [
+   {
+    "type": "commande",
+    "ref": "LOC-BAT",
+    "qte": 1,
+    "date": "2027-02-19",
+    "montant": 2400.0,
+    "note": "PO-108",
+    "extrait": "LOC-BAT Location du bateau d'essai 1 2 400,00 €"
+   }
+  ],
+  "PO-108-02": [
+   {
+    "type": "commande",
+    "ref": "LOC-BAT",
+    "qte": 1,
+    "date": "2027-03-18",
+    "montant": null,
+    "note": "PO-108",
+    "extrait": "Le bateau est réservé pour vous le 18 mars à la journée, avec skipper."
+   }
+  ],
+  "PO-108-03": [],
+  "PO-109-01": [
+   {
+    "type": "commande",
+    "ref": "SAN-4",
+    "qte": 8,
+    "date": "2027-02-24",
+    "montant": 116.0,
+    "note": "PO-109",
+    "extrait": "Total HT : 116,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "SAN-4",
+    "qte": 8,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison souhaitée : 10/03/2027"
+   }
+  ],
+  "PO-109-02": [
+   {
+    "type": "reception",
+    "ref": "SAN-4",
+    "qte": 8,
+    "date": "2027-02-26",
+    "montant": null,
+    "note": "PO-109",
+    "extrait": "Quantité livrée : 8"
+   }
+  ],
+  "PO-109-03": [
+   {
+    "type": "facture",
+    "ref": "SAN-4",
+    "qte": 8,
+    "date": "2027-02-26",
+    "montant": 116.0,
+    "note": "AP-118",
+    "extrait": "Total HT : 116,00 €"
+   }
+  ],
+  "PO-110-01": [
+   {
+    "type": "commande",
+    "ref": "PC-14",
+    "qte": 3,
+    "date": "2027-02-24",
+    "montant": 4170.0,
+    "note": null,
+    "extrait": "PC-14 Ordinateur portable 3 1 390,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "PC-14",
+    "qte": 3,
+    "date": "2027-03-11",
+    "montant": null,
+    "note": "Livraison souhaitée",
+    "extrait": "Livraison souhaitée : 11/03/2027"
+   }
+  ],
+  "PO-110-02": [
+   {
+    "type": "commande",
+    "ref": "PC-14",
+    "qte": 3,
+    "date": null,
+    "montant": null,
+    "note": "PO-110",
+    "extrait": "Merci pour votre commande de 3 ordinateurs PC-14."
+   },
+   {
+    "type": "date_prevue",
+    "ref": "PC-14",
+    "qte": null,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison le 10 mars."
+   }
+  ],
+  "PO-110-03": [
+   {
+    "type": "commande",
+    "ref": "PC-14",
+    "qte": 3,
+    "date": null,
+    "montant": 4170.0,
+    "note": "PO-110",
+    "extrait": "Votre commande : PO-110"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "PC-14",
+    "qte": 3,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Date de livraison : 10/03/2027"
+   },
+   {
+    "type": "facture",
+    "ref": "PC-14",
+    "qte": 3,
+    "date": "2027-03-01",
+    "montant": 4170.0,
+    "note": "BT-90412",
+    "extrait": "Facture n° BT-90412"
+   }
+  ],
+  "PO-110-04": [
+   {
+    "type": "date_prevue",
+    "ref": "PC-14",
+    "qte": 2,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "2 ordinateurs arrivent bien le 10 mars"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "PC-14",
+    "qte": 1,
+    "date": "2027-03-17",
+    "montant": null,
+    "note": null,
+    "extrait": "le troisième suivra le 17"
+   }
+  ],
+  "PO-111-01": [
+   {
+    "type": "commande",
+    "ref": "ECR-27",
+    "qte": 3,
+    "date": "2027-02-24",
+    "montant": 747.0,
+    "note": "PO-111",
+    "extrait": "ECR-27 Écran 27 pouces 3 249,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-11",
+    "montant": null,
+    "note": "Livraison souhaitée",
+    "extrait": "Livraison souhaitée : 11/03/2027"
+   }
+  ],
+  "PO-111-02": [
+   {
+    "type": "date_prevue",
+    "ref": "ECR-27",
+    "qte": 3,
+    "date": "2027-03-03",
+    "montant": null,
+    "note": null,
+    "extrait": "Vos 3 écrans ECR-27 seront livrés le 3 mars."
+   }
+  ],
+  "PO-111-03": [
+   {
+    "type": "reception",
+    "ref": "ECR-27",
+    "qte": 3,
+    "date": "2027-03-03",
+    "montant": null,
+    "note": null,
+    "extrait": "Livré le 03/03/2027 à 11 h 05, signé LEA M."
+   }
+  ],
+  "PO-111-04": [
+   {
+    "type": "facture",
+    "ref": "ECR-27",
+    "qte": 3,
+    "date": "2027-03-03",
+    "montant": 747.0,
+    "note": "BT-90433",
+    "extrait": "ECR-27 Écran 27 pouces 3 Total HT : 747,00 €"
+   }
+  ],
+  "PO-112-01": [
+   {
+    "type": "commande",
+    "ref": "BUR-140",
+    "qte": 3,
+    "date": "2027-02-25",
+    "montant": 657.0,
+    "note": "PO-112",
+    "extrait": "Bureau 140 cm 3 219,00 € Total HT : 657,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "BUR-140",
+    "qte": 3,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": "livraison souhaitée",
+    "extrait": "Livraison souhaitée : 12/03/2027"
+   }
+  ],
+  "PO-112-02": [
+   {
+    "type": "commande",
+    "ref": "BUR-140",
+    "qte": 3,
+    "date": null,
+    "montant": null,
+    "note": null,
+    "extrait": "vos 3 bureaux arrivent vendredi 12 mars entre 8 h et 12 h"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "BUR-140",
+    "qte": 3,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": "entre 8 h et 12 h",
+    "extrait": "vos 3 bureaux arrivent vendredi 12 mars entre 8 h et 12 h"
+   }
+  ],
+  "PO-112-03": [
+   {
+    "type": "commande",
+    "ref": "BUR-140",
+    "qte": 3,
+    "date": null,
+    "montant": 657.0,
+    "note": "PO-112",
+    "extrait": "Votre commande : PO-112"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "BUR-140",
+    "qte": 3,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": null,
+    "extrait": "Date de livraison : 12/03/2027"
+   },
+   {
+    "type": "facture",
+    "ref": "BUR-140",
+    "qte": 3,
+    "date": "2027-03-04",
+    "montant": 657.0,
+    "note": "MN-5520",
+    "extrait": "Total HT : 657,00 €"
+   }
+  ],
+  "PO-113-01": [
+   {
+    "type": "commande",
+    "ref": "CAS-1",
+    "qte": 3,
+    "date": null,
+    "montant": 267.0,
+    "note": "PO-113",
+    "extrait": "J'ai pris 3 casques CAS-1 en magasin sur ma carte pour les nouveaux (267 €)"
+   }
+  ],
+  "PO-114-01": [
+   {
+    "type": "commande",
+    "ref": "BAD-1",
+    "qte": 3,
+    "date": "2027-02-26",
+    "montant": 36.0,
+    "note": "PO-114",
+    "extrait": "BAD-1 Badge d'accès 3 12,00 € Total HT : 36,00 €"
+   }
+  ],
+  "PO-114-02": [
+   {
+    "type": "date_prevue",
+    "ref": "BAD-1",
+    "qte": 3,
+    "date": "2027-03-04",
+    "montant": null,
+    "note": null,
+    "extrait": "Vous les recevrez le 4 mars par courrier suivi."
+   }
+  ],
+  "PO-114-03": [
+   {
+    "type": "reception",
+    "ref": "BAD-1",
+    "qte": 3,
+    "date": "2027-03-04",
+    "montant": null,
+    "note": null,
+    "extrait": "Quantité livrée : 3"
+   }
+  ],
+  "PO-115-01": [
+   {
+    "type": "commande",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-02-17",
+    "montant": 7200.0,
+    "note": "PO-115",
+    "extrait": "COQ-A Coque composite 10 720,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "COQ-A",
+    "qte": null,
+    "date": "2027-03-24",
+    "montant": null,
+    "note": "Livraison souhaitée",
+    "extrait": "Livraison souhaitée : 24/03/2027"
+   }
+  ],
+  "PO-115-02": [
+   {
+    "type": "commande",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-02-22",
+    "montant": null,
+    "note": "PO-115",
+    "extrait": "on lance les 10 coques COQ-A lundi"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-03-24",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison le 24 mars."
+   }
+  ],
+  "PO-115-03": [
+   {
+    "type": "commande",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": null,
+    "montant": 7776.0,
+    "note": "PO-115",
+    "extrait": "Votre commande : PO-115"
+   },
+   {
+    "type": "facture",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-03-08",
+    "montant": 7776.0,
+    "note": "TC-0319",
+    "extrait": "Facture n° TC-0319"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "COQ-A",
+    "qte": 10,
+    "date": "2027-03-24",
+    "montant": null,
+    "note": null,
+    "extrait": "Date de livraison : 24/03/2027"
+   }
+  ],
+  "PO-116-01": [
+   {
+    "type": "commande",
+    "ref": "MOT-90",
+    "qte": 10,
+    "date": "2027-02-15",
+    "montant": 1350.0,
+    "note": "PO-116",
+    "extrait": "MOT-90 Moteur 90 W 10 135,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "MOT-90",
+    "qte": null,
+    "date": "2027-03-22",
+    "montant": null,
+    "note": "Livraison souhaitée",
+    "extrait": "Livraison souhaitée : 22/03/2027"
+   }
+  ],
+  "PO-116-02": [
+   {
+    "type": "commande",
+    "ref": "MOT-90",
+    "qte": 10,
+    "date": null,
+    "montant": null,
+    "note": "PO-116",
+    "extrait": "We confirm 10 pcs MOT-90."
+   },
+   {
+    "type": "date_prevue",
+    "ref": "MOT-90",
+    "qte": 10,
+    "date": "2027-03-22",
+    "montant": null,
+    "note": null,
+    "extrait": "Delivery to your workshop on March 22."
+   }
+  ],
+  "PO-116-03": [
+   {
+    "type": "date_prevue",
+    "ref": "MOT-90",
+    "qte": null,
+    "date": "2027-04-02",
+    "montant": null,
+    "note": "Départ usine le 2027-03-20, arrivée à l'atelier vers le 2 avril",
+    "extrait": "Please expect them at your workshop around April 2."
+   }
+  ],
+  "PO-117-01": [
+   {
+    "type": "commande",
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": "2027-02-22",
+    "montant": 840.0,
+    "note": "PO-117",
+    "extrait": "PCB-NAV Carte de navigation 10 84,00 €"
+   }
+  ],
+  "PO-117-02": [
+   {
+    "type": "commande",
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": null,
+    "montant": null,
+    "note": "PO-117",
+    "extrait": "Vos 10 cartes PCB-NAV sont en production"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": "2027-03-19",
+    "montant": null,
+    "note": null,
+    "extrait": "Vos 10 cartes PCB-NAV sont en production, livraison le 19 mars."
+   }
+  ],
+  "PO-117-03": [
+   {
+    "type": "facture",
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": "2027-03-01",
+    "montant": 840.0,
+    "note": "MC-6610",
+    "extrait": "Total HT : 840,00 €"
+   }
+  ],
+  "PO-117-04": [
+   {
+    "type": "facture",
+    "ref": "PCB-NAV",
+    "qte": 10,
+    "date": "2027-03-08",
+    "montant": 840.0,
+    "note": "MC-6684",
+    "extrait": "Facture n° MC-6684 Date : 08/03/2027 Votre commande : PO-117"
+   }
+  ],
+  "PO-118-01": [
+   {
+    "type": "commande",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-02-17",
+    "montant": 580.0,
+    "note": "PO-118",
+    "extrait": "HEL-3 Hélice 3 pales 10 58,00 € Total HT : 580,00 €"
+   }
+  ],
+  "PO-118-02": [
+   {
+    "type": "commande",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-02-18",
+    "montant": null,
+    "note": "PO-118",
+    "extrait": "c'est noté pour les 10 hélices HEL-3"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-03-18",
+    "montant": null,
+    "note": null,
+    "extrait": "livraison le 18 mars"
+   }
+  ],
+  "PO-118-03": [
+   {
+    "type": "annulation",
+    "ref": null,
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "machine en panne",
+    "extrait": "Notre machine est en panne et nous ne pourrons pas honorer votre commande."
+   }
+  ],
+  "PO-118-04": [
+   {
+    "type": "annulation",
+    "ref": null,
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "PO-118",
+    "extrait": "Hélices Martin nous lâche sur la PO-118"
+   }
+  ],
+  "PO-119-01": [
+   {
+    "type": "commande",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-03-01",
+    "montant": 630.0,
+    "note": null,
+    "extrait": "HEL-3 Hélice 3 pales 10 63,00 € Total HT : 630,00 €"
+   }
+  ],
+  "PO-119-02": [
+   {
+    "type": "commande",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-03-02",
+    "montant": null,
+    "note": "PO-119",
+    "extrait": "Commande confirmée pour 10 hélices HEL-3."
+   },
+   {
+    "type": "date_prevue",
+    "ref": "HEL-3",
+    "qte": 10,
+    "date": "2027-03-23",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison prévue le 23 mars."
+   }
+  ],
+  "PO-120-01": [
+   {
+    "type": "commande",
+    "ref": "SUP-7",
+    "qte": 10,
+    "date": "2027-02-23",
+    "montant": 960.0,
+    "note": "PO-120",
+    "extrait": "SUP-7 Support mécanique 10 96,00 €"
+   }
+  ],
+  "PO-120-02": [
+   {
+    "type": "date_prevue",
+    "ref": "SUP-7",
+    "qte": 10,
+    "date": "2027-03-22",
+    "montant": null,
+    "note": null,
+    "extrait": "Les 10 supports SUP-7 seront prêts et livrés le 22 mars"
+   }
+  ],
+  "PO-120-03": [
+   {
+    "type": "facture",
+    "ref": "SUP-7",
+    "qte": 10,
+    "date": "2027-03-04",
+    "montant": 960.0,
+    "note": "AK-204",
+    "extrait": "Facture n° AK-204"
+   }
+  ],
+  "PO-120-04": [
+   {
+    "type": "changement_rib",
+    "ref": null,
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "compta@ateliers-kerdraon-paiement.example",
+    "extrait": "Suite à un changement de banque, merci de régler"
+   },
+   {
+    "type": "facture",
+    "ref": null,
+    "qte": null,
+    "date": null,
+    "montant": null,
+    "note": "AK-204",
+    "extrait": "merci de régler la facture AK-204 sur notre nouveau compte"
+   }
+  ],
+  "PO-121-01": [
+   {
+    "type": "commande",
+    "ref": "RES-5",
+    "qte": 5,
+    "date": "2027-02-22",
+    "montant": 560.0,
+    "note": "PO-121",
+    "extrait": "Bon de commande PO-121"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "RES-5",
+    "qte": 5,
+    "date": "2027-03-05",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison souhaitée : 05/03/2027"
+   }
+  ],
+  "PO-121-02": [
+   {
+    "type": "reception",
+    "ref": "RES-5",
+    "qte": 3,
+    "date": "2027-03-01",
+    "montant": null,
+    "note": "Bon de livraison PO-121, quantité livrée 3 sur 5",
+    "extrait": "Quantité livrée : 3 sur 5"
+   }
+  ],
+  "PO-121-03": [
+   {
+    "type": "blocage",
+    "ref": null,
+    "qte": 2,
+    "date": null,
+    "montant": null,
+    "note": "rupture chez nous",
+    "extrait": "Il vous manque 2 bidons, rupture chez nous."
+   },
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": 2,
+    "date": "2027-03-26",
+    "montant": null,
+    "note": "Solde arrivera semaine 12",
+    "extrait": "Le solde arrivera semaine 12."
+   }
+  ],
+  "PO-121-04": [
+   {
+    "type": "facture",
+    "ref": "RES-5",
+    "qte": 3,
+    "date": "2027-03-02",
+    "montant": 336.0,
+    "note": "RP-450",
+    "extrait": "Facture n° RP-450"
+   }
+  ],
+  "PO-122-01": [
+   {
+    "type": "commande",
+    "ref": "OUT-22",
+    "qte": 1,
+    "date": "2027-02-22",
+    "montant": 340.0,
+    "note": "PO-122",
+    "extrait": "OUT-22 Coffret d'outillage 1 340,00 €"
+   }
+  ],
+  "PO-122-02": [
+   {
+    "type": "reception",
+    "ref": "OUT-22",
+    "qte": 1,
+    "date": "2027-02-25",
+    "montant": null,
+    "note": "Colis OP0093, réf. client PO-122",
+    "extrait": "Livré le 25/02/2027 à 9 h 30. Contenu : OUT-22 x 1"
+   }
+  ],
+  "PO-122-03": [
+   {
+    "type": "facture",
+    "ref": "OUT-22",
+    "qte": 1,
+    "date": "2027-02-25",
+    "montant": 340.0,
+    "note": "OP-7001",
+    "extrait": "Total HT : 340,00 €"
+   }
+  ],
+  "PO-123-01": [
+   {
+    "type": "commande",
+    "ref": "CAI-120",
+    "qte": 2,
+    "date": "2027-02-25",
+    "montant": 530.0,
+    "note": "PO-123",
+    "extrait": "CAI-120 Caisse de transport 2 265,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": "Livraison souhaitée",
+    "extrait": "Livraison souhaitée : 12/03/2027"
+   }
+  ],
+  "PO-123-02": [
+   {
+    "type": "commande",
+    "ref": "CAI-120",
+    "qte": 2,
+    "date": "2027-02-26",
+    "montant": null,
+    "note": "PO-123",
+    "extrait": "commande enregistrée"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "CAI-120",
+    "qte": 2,
+    "date": "2027-03-08",
+    "montant": null,
+    "note": null,
+    "extrait": "Expédition des 2 caisses sous une dizaine de jours"
+   }
+  ],
+  "PO-123-03": [
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-11",
+    "montant": null,
+    "note": null,
+    "extrait": "vous les aurez jeudi"
+   }
+  ],
+  "PO-124-01": [
+   {
+    "type": "commande",
+    "ref": "OMB-50",
+    "qte": 1,
+    "date": null,
+    "montant": 1980.0,
+    "note": "PO-124",
+    "extrait": "OMB-50 Câble ombilical 50 m 1 1 980,00 €"
+   },
+   {
+    "type": "date_prevue",
+    "ref": "OMB-50",
+    "qte": 1,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison souhaitée : 10/03/2027"
+   }
+  ],
+  "PO-124-02": [
+   {
+    "type": "commande",
+    "ref": "OMB-50",
+    "qte": 1,
+    "date": null,
+    "montant": null,
+    "note": "PO-124",
+    "extrait": "Fabrication de votre câble OMB-50 lancée."
+   },
+   {
+    "type": "date_prevue",
+    "ref": "OMB-50",
+    "qte": 1,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Nous visons une livraison le 10 mars."
+   }
+  ],
+  "PO-124-03": [
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-10",
+    "montant": null,
+    "note": null,
+    "extrait": "Livraison estimée : 10/03/2027"
+   }
+  ],
+  "PO-124-04": [
+   {
+    "type": "date_prevue",
+    "ref": null,
+    "qte": null,
+    "date": "2027-03-12",
+    "montant": null,
+    "note": "Colis CO5518, réf. client PO-124, suite à un incident de tri",
+    "extrait": "Nouvelle livraison estimée : 12/03/2027"
+   }
+  ]
+ }
+}

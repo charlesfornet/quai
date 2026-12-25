@@ -35,11 +35,11 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["faits"]
 CONSIGNE = """Tu lis un document lié aux achats d'une petite entreprise et tu listes les faits qu'il affirme.
 
 Types de faits :
-- commande : bon de commande ou achat annoncé (qte, montant total).
-- date_prevue : une date d'arrivée promise. Un fait par lot si les dates diffèrent. qte seulement si elle est dite ou évidente.
-- reception : du matériel est arrivé (qte réellement reçue, date).
+- commande : notre bon de commande, ou un achat annoncé par un collègue (qte, montant total). Pas la confirmation du fournisseur, ni le rappel de commande sur une facture.
+- date_prevue : une date d'arrivée promise par le fournisseur ou le transporteur, ou le jour confirmé d'une réservation. Jamais une « livraison souhaitée », ni une date de départ ou d'expédition. Un fait par lot si les dates diffèrent. qte seulement si elle est dite ou évidente.
+- reception : du matériel est arrivé chez nous, ou un collègue l'a déjà avec lui (qte réellement reçue, date). Pas un retour reçu par le fournisseur.
 - defaut : du matériel reçu est inutilisable (qte).
-- blocage / deblocage : la livraison est suspendue, ou la cause est levée (note : la raison, courte).
+- blocage / deblocage : la livraison est suspendue sans nouvelle date, y compris si le fournisseur attend notre accord ; ou la cause est levée, y compris par un accord donné (note : la raison, courte).
 - remplacement : référence remplacée (ref : l'ancienne, note : la nouvelle).
 - annulation : le fournisseur ne livrera pas.
 - facture : qte, montant total, note = numéro.

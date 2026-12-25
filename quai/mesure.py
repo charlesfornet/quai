@@ -5,6 +5,7 @@ import json
 from collections import Counter
 
 from quai import lecteur_regles
+from quai.controle import controler
 from quai.corpus import RACINE, lire
 from quai.registre import photo
 from quai.scenarios import ARTICLES, AUJOURDHUI, BESOINS, CO, documents
@@ -69,10 +70,13 @@ def mesurer_rattachement() -> dict:
 
 def tout() -> list[dict]:
     out = [mesurer("Sans IA", {d["id"]: lecteur_regles.lire_doc(d) for d in lire()})]
-    p = RACINE / "docs" / "lecture_ia.json"
-    if p.exists():
+    for fichier, titre in (("lecture_ia_v1.json", "IA, premier essai"), ("lecture_ia.json", "IA, après corrections")):
+        p = RACINE / "docs" / fichier
+        if not p.exists():
+            continue
         j = json.loads(p.read_text("utf-8"))
-        out.append(mesurer(f"Avec IA ({j['modele']})", j["faits"]))
+        d = {x["id"]: x for x in documents()}
+        out.append(mesurer(titre, {k: controler(v, CO[d[k]["po"]], d[k], interne=True) for k, v in j["faits"].items()}))
     return out
 
 
