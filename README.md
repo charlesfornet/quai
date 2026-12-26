@@ -29,6 +29,10 @@ Dans Settings, Secrets and variables, Actions :
 
 Sans eux, le site marche avec les documents de départ.
 
+### Réveil immédiat (facultatif)
+
+`outils/reveil.gs`, collé dans Google Apps Script avec le compte de la boîte, regarde chaque minute s'il y a un nouveau message pour `+quai` et lance un passage.
+
 ## Fiabilité
 
 `python -m quai.mesure` compare chaque lecteur aux 90 faits connus d'avance, et teste le rattachement après avoir effacé les numéros de commande. Les résultats sont sur la page « Fiabilité ». Pour noter l'IA : onglet Actions, « Quai », case « lecture_ia ».
