@@ -11,6 +11,10 @@ on:
         description: "Noter l'IA sur les 90 documents de départ"
         type: boolean
         default: false
+      remise_a_zero:
+        description: "Effacer les mails reçus et revenir au tableau de départ"
+        type: boolean
+        default: false
 
 permissions: {contents: write, issues: write, pages: write, id-token: write}
 concurrency: {group: quai, cancel-in-progress: false}
@@ -52,6 +56,7 @@ jobs:
           QUAI_MOT_DE_PASSE: ${{ secrets.QUAI_MOT_DE_PASSE }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          QUAI_ZERO: ${{ inputs.remise_a_zero && 'oui' || '' }}
         run: python -m quai.passe
       - name: Garder la mémoire
         if: always() && steps.passage.outputs.change == 'oui'

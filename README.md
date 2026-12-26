@@ -13,7 +13,9 @@ Projet de Charles Fornet, conçu et construit en pilotant des agents IA. L'entre
 5. **Conclure** (`registre.py`) : des règles écrites, sans IA, reconstituent chaque commande et repèrent retards, livraisons partielles, doublons, écarts de prix et changements de RIB.
 6. **Valider** (`file.py`) : chaque relance est un ticket GitHub. On corrige, on pose l'étiquette `envoyer`, le message part. Rien ne part sans ça.
 
-Le tout tourne dans GitHub Actions (`.github/workflows/quai.yml`), toutes les 10 minutes en théorie. GitHub prend souvent du retard : pour une démo, lancer le passage à la main.
+Le tout tourne dans GitHub Actions (`.github/workflows/quai.yml`), programmé toutes les 10 minutes. En pratique GitHub espace beaucoup ces passages (3 en 11 heures au premier essai) : pour une démo, lancer le passage à la main.
+
+La case « remise_a_zero » efface les mails reçus et rend le tableau de départ, sans relire les anciens.
 
 ## Brancher
 

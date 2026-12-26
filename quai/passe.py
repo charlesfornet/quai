@@ -97,6 +97,12 @@ def passe(etat, nouveaux, choix=None, cle_api=None):
     return etat
 
 
+def remettre_a_zero(etat, nouveaux):
+    """Oublie le contenu des mails, mais pas qu'on les a vus : sinon la boîte les ferait revenir."""
+    etat["vus"] += [d["cle"] for d in nouveaux if d["cle"] not in etat["vus"]]
+    etat["recus"], etat["a_trier"] = [], []
+
+
 def main():
     etat, avant = charger(), None
     avant = json.dumps(etat, sort_keys=True)
@@ -105,6 +111,9 @@ def main():
         nouveaux = boite.relever(set(etat["vus"]))
     except Exception as e:  # noqa: BLE001
         print(f"Boîte injoignable : {type(e).__name__}. Je continue avec ce que je sais.", file=sys.stderr)
+        nouveaux = []
+    if os.environ.get("QUAI_ZERO"):
+        remettre_a_zero(etat, nouveaux)
         nouveaux = []
     choix = traiter_tri(t, etat, CO) if t.actif else {}
     passe(etat, nouveaux, choix, cle)

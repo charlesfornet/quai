@@ -233,3 +233,11 @@ def test_le_reste_de_la_boite_est_ignore(vers):
 
 def test_alias():
     assert boite.alias("Nom@gmail.com") == boite.alias("nom+quai@gmail.com") == "nom+quai@gmail.com"
+
+
+def test_remise_a_zero():
+    b = FausseBoite(courriel("Vos 2 batteries seront livrées le 15 mars."))
+    e = passe.passe(neuf(), boite.relever(set(), b))
+    passe.remettre_a_zero(e, [])
+    passe.passe(e, boite.relever(set(e["vus"]), b))
+    assert essai(e)[1]["BAT-48"]["verdict"] == "bloque" and not e["recus"]
